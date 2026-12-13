@@ -1,0 +1,6 @@
+name = "QuotientRM"
+version = "0.1.0"
+defaultTargets = ["QuotientRM"]
+
+[[lean_lib]]
+name = "QuotientRM"

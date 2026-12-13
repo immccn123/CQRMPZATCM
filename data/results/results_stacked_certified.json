@@ -1,0 +1,183 @@
+[
+  {
+    "name": "khoruzhii_gf24",
+    "n": 12,
+    "init_t": 63,
+    "todd_16x_t": 45,
+    "stacked_t": 43,
+    "cnot": 159,
+    "cz": 30,
+    "verification": "Qiskit SV ALL 4,096 states: fid=0.999999999999994, max_err=5.74e-17 (0.01s)",
+    "qasm": "data/stacked_sota_qasm/khoruzhii_gf24_T43.qasm"
+  },
+  {
+    "name": "khoruzhii_gf25",
+    "n": 15,
+    "init_t": 91,
+    "todd_16x_t": 64,
+    "stacked_t": 61,
+    "cnot": 202,
+    "cz": 55,
+    "verification": "Qiskit SV ALL 32,768 states: fid=0.999999999999993, max_err=4.16e-17 (0.11s)",
+    "qasm": "data/stacked_sota_qasm/khoruzhii_gf25_T61.qasm"
+  },
+  {
+    "name": "khoruzhii_gf26",
+    "n": 18,
+    "init_t": 105,
+    "todd_16x_t": 81,
+    "stacked_t": 79,
+    "cnot": 418,
+    "cz": 76,
+    "verification": "Qiskit SV ALL 262,144 states: fid=0.999999999999992, max_err=1.35e-17 (3.93s)",
+    "qasm": "data/stacked_sota_qasm/khoruzhii_gf26_T79.qasm"
+  },
+  {
+    "name": "khoruzhii_gf27",
+    "n": 21,
+    "init_t": 150,
+    "todd_16x_t": 103,
+    "stacked_t": 103,
+    "cnot": 601,
+    "cz": 86,
+    "verification": "PyZX+Qiskit parsed ALL 1,562 wt<=3 + 100k states: 0 mismatches (0.11s)",
+    "qasm": "data/stacked_sota_qasm/khoruzhii_gf27_T103.qasm"
+  },
+  {
+    "name": "khoruzhii_gf28",
+    "n": 24,
+    "init_t": 168,
+    "todd_16x_t": 134,
+    "stacked_t": 127,
+    "cnot": 836,
+    "cz": 137,
+    "verification": "PyZX+Qiskit parsed ALL 2,325 wt<=3 + 100k states: 0 mismatches (0.15s)",
+    "qasm": "data/stacked_sota_qasm/khoruzhii_gf28_T127.qasm"
+  },
+  {
+    "name": "khoruzhii_gf29",
+    "n": 27,
+    "init_t": 210,
+    "todd_16x_t": 142,
+    "stacked_t": 141,
+    "cnot": 1037,
+    "cz": 188,
+    "verification": "PyZX+Qiskit parsed ALL 3,304 wt<=3 + 100k states: 0 mismatches (0.24s)",
+    "qasm": "data/stacked_sota_qasm/khoruzhii_gf29_T141.qasm"
+  },
+  {
+    "name": "khoruzhii_gf210",
+    "n": 30,
+    "init_t": 231,
+    "todd_16x_t": 183,
+    "stacked_t": 167,
+    "cnot": 1379,
+    "cz": 198,
+    "verification": "PyZX+Qiskit parsed ALL 4,526 wt<=3 + 100k states: 0 mismatches (0.27s)",
+    "qasm": "data/stacked_sota_qasm/khoruzhii_gf210_T167.qasm"
+  },
+  {
+    "name": "vandaele_gf24",
+    "n": 12,
+    "init_t": 56,
+    "todd_16x_t": 41,
+    "stacked_t": 39,
+    "cnot": 123,
+    "cz": 30,
+    "verification": "Qiskit SV ALL 4,096 states: fid=0.999999999999994, max_err=5.55e-17 (0.01s)",
+    "qasm": "data/stacked_sota_qasm/vandaele_gf24_T39.qasm"
+  },
+  {
+    "name": "vandaele_gf25",
+    "n": 15,
+    "init_t": 98,
+    "todd_16x_t": 67,
+    "stacked_t": 47,
+    "cnot": 254,
+    "cz": 52,
+    "verification": "Qiskit SV ALL 32,768 states: fid=0.999999999999993, max_err=6.59e-17 (0.15s)",
+    "qasm": "data/stacked_sota_qasm/vandaele_gf25_T47.qasm"
+  },
+  {
+    "name": "vandaele_gf26",
+    "n": 18,
+    "init_t": 132,
+    "todd_16x_t": 87,
+    "stacked_t": 83,
+    "cnot": 413,
+    "cz": 75,
+    "verification": "Qiskit SV ALL 262,144 states: fid=0.999999999999991, max_err=1.99e-17 (4.10s)",
+    "qasm": "data/stacked_sota_qasm/vandaele_gf26_T83.qasm"
+  },
+  {
+    "name": "vandaele_gf27",
+    "n": 21,
+    "init_t": 164,
+    "todd_16x_t": 115,
+    "stacked_t": 107,
+    "cnot": 521,
+    "cz": 96,
+    "verification": "PyZX+Qiskit parsed ALL 1,562 wt<=3 + 100k states: 0 mismatches (0.12s)",
+    "qasm": "data/stacked_sota_qasm/vandaele_gf27_T107.qasm"
+  },
+  {
+    "name": "vandaele_gf28",
+    "n": 24,
+    "init_t": 189,
+    "todd_16x_t": 143,
+    "stacked_t": 135,
+    "cnot": 642,
+    "cz": 135,
+    "verification": "PyZX+Qiskit parsed ALL 2,325 wt<=3 + 100k states: 0 mismatches (0.18s)",
+    "qasm": "data/stacked_sota_qasm/vandaele_gf28_T135.qasm"
+  },
+  {
+    "name": "vandaele_gf29",
+    "n": 27,
+    "init_t": 320,
+    "todd_16x_t": 186,
+    "stacked_t": 178,
+    "cnot": 935,
+    "cz": 169,
+    "verification": "PyZX+Qiskit parsed ALL 3,304 wt<=3 + 100k states: 0 mismatches (0.25s)",
+    "qasm": "data/stacked_sota_qasm/vandaele_gf29_T178.qasm"
+  },
+  {
+    "name": "vandaele_gf210",
+    "n": 30,
+    "init_t": 334,
+    "todd_16x_t": 218,
+    "stacked_t": 204,
+    "cnot": 1304,
+    "cz": 219,
+    "verification": "PyZX+Qiskit parsed ALL 4,526 wt<=3 + 100k states: 0 mismatches (0.33s)",
+    "qasm": "data/stacked_sota_qasm/vandaele_gf210_T204.qasm"
+  },
+  {
+    "name": "other_adder_8",
+    "n": 61,
+    "init_t": 173,
+    "todd_16x_t": 122,
+    "stacked_t": 118,
+    "cnot": 1572,
+    "cz": 509,
+    "verification": "PyZX+Qiskit parsed ALL 37,882 wt<=3 + 100k states: 0 mismatches (0.85s)",
+    "qasm": "data/stacked_sota_qasm/other_adder_8_T118.qasm"
+  },
+  {
+    "name": "v5_gf27_mult",
+    "n": 21,
+    "stacked_t": 119,
+    "cnot": 627,
+    "verification": "PyZX+Qiskit parsed ALL 1,562 wt<=3 + 100k states: 0 mismatches (0.13s)",
+    "qasm": "data/stacked_sota_qasm/v5_gf27_mult_T119.qasm"
+  },
+  {
+    "name": "v5_gf29_mult",
+    "n": 27,
+    "stacked_t": 183,
+    "cnot": 884,
+    "verification": "PyZX+Qiskit parsed ALL 3,304 wt<=3 + 100k states: 0 mismatches (0.23s)",
+    "qasm": "data/stacked_sota_qasm/v5_gf29_mult_T183.qasm"
+  }
+]

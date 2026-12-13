@@ -1,0 +1,48 @@
+{
+  "run_id": "archived_table2_run_2026_12_13",
+  "note": "Exact archived 16-seed/16-instance wall-clock duel backing Table 2 and Fig. 1(a). Metrics report accepted/executed moves divided by total sampling attempts (including rank-deficient draws; Op4 combines 3D and 2D attempts).",
+  "benchmarks": [
+    {
+      "label": "gf2^4\n(n=12)",
+      "op1_mean": 46.75, "op2_mean": 43.50, "op3_mean": 43.38, "op4_mean": 42.50,
+      "op1_acc": 983, "op1_att": 3149170,
+      "op3_acc": 3693, "op3_att": 1664793,
+      "op4_acc": 2986, "op4_att": 1188803
+    },
+    {
+      "label": "gf2^5\n(n=15)",
+      "op1_mean": 90.12, "op2_mean": 85.75, "op3_mean": 86.25, "op4_mean": 86.62,
+      "op1_acc": 43, "op1_att": 656689,
+      "op3_acc": 1372, "op3_att": 965241,
+      "op4_acc": 1347, "op4_att": 809603
+    },
+    {
+      "label": "gf2^6\n(n=18)",
+      "op1_mean": 128.31, "op2_mean": 125.00, "op3_mean": 125.00, "op4_mean": 124.69,
+      "op1_acc": 9, "op1_att": 520800,
+      "op3_acc": 938, "op3_att": 590683,
+      "op4_acc": 858, "op4_att": 469276
+    },
+    {
+      "label": "Rand\n(n=10)",
+      "op1_mean": 30.38, "op2_mean": 30.12, "op3_mean": 29.88, "op4_mean": 29.62,
+      "op1_acc": 4310, "op1_att": 8001305,
+      "op3_acc": 4706, "op3_att": 2446910,
+      "op4_acc": 5631, "op4_att": 2194971
+    },
+    {
+      "label": "Rand\n(n=11)",
+      "op1_mean": 40.50, "op2_mean": 36.62, "op3_mean": 36.12, "op4_mean": 35.50,
+      "op1_acc": 3074, "op1_att": 6015638,
+      "op3_acc": 5366, "op3_att": 2384140,
+      "op4_acc": 6720, "op4_att": 3096559
+    },
+    {
+      "label": "Rand\n(n=12)",
+      "op1_mean": 52.88, "op2_mean": 46.88, "op3_mean": 46.62, "op4_mean": 46.25,
+      "op1_acc": 1108, "op1_att": 3899044,
+      "op3_acc": 4612, "op3_att": 2318977,
+      "op4_acc": 4182, "op4_att": 2318110
+    }
+  ]
+}

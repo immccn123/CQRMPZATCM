@@ -1,0 +1,62 @@
+name: Verify Artifact (Rust + Python + Lean 4)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rust-exactness:
+    name: Rust Oracles, Regressions & Entrypoint Self-Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run core exactness oracle & regressions
+        run: |
+          mkdir -p build
+          rustc -O src/quotient_rm24.rs -o build/quotient_rm24
+          ./build/quotient_rm24
+      - name: Compile and run --self-test on all 3 experimental entrypoints
+        run: |
+          rustc -O src/operator_duel.rs -o build/operator_duel
+          ./build/operator_duel --self-test
+          rustc -O src/stack_official_vartodd.rs -o build/stack_official_vartodd
+          ./build/stack_official_vartodd --self-test
+          rustc -O src/stack_sota.rs -o build/stack_sota
+          ./build/stack_sota --self-test
+
+  python-verification:
+    name: T-Depth Audit & 5-Tier Qiskit/PyZX/Möbius Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install verification dependencies
+        run: pip install -r requirements.txt
+      - name: Run T-depth lower-bound audit
+        run: python verification/audit_tdepth.py
+      - name: Run 5-tier verification on archived VarTODD stacked circuits
+        run: python verification/verify_official_vartodd_stacked.py
+
+  lean4-proofs:
+    name: Lean 4.36.0 Formal Proofs (24 Theorems, Zero Mathlib)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & toolchain from formal/lean-toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4 proofs and audit #print axioms
+        working-directory: formal
+        run: |
+          lake build
+          echo "Checking for any sorryAx or custom axioms..."
+          lake env lean QuotientRM.lean > axioms.log
+          cat axioms.log
+          if grep -E "sorryAx|trustCompiler|ofReduceBool" axioms.log; then
+            echo "Forbidden axiom detected!"
+            exit 1
+          fi
