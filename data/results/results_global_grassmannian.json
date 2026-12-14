@@ -1,0 +1,24 @@
+{
+  "description": "Exact Global Grassmannian Gr(3,n) (Parallelogram-Core + Dual-Extension) and Gr(2,n) RM23/24 (Triple-Core + F(U)>=8 Difference-Degree) certification across 17 converged circuits up to n=96 (single-threaded Rust).",
+  "oracle_gr3": {"trials": 100, "strict_subspaces_matched": 260897, "misses": 0},
+  "oracle_gr2_rm24": {"trials": 100, "strict_subspaces_matched": 20776, "misses": 0},
+  "records": [
+    {"name": "giga_gf25",        "short": "GF(2^5)",      "n": 15, "t": 47,   "u4_gr3": 49,  "ub9_gr3": 42,  "ms_gr3": 0.3,   "triples_m3": 17296,     "e_ge3": 42,  "ucand_gr2": 10,   "ms_gr2": 0.1},
+    {"name": "giga_gf26",        "short": "GF(2^6)",      "n": 18, "t": 77,   "u4_gr3": 31,  "ub9_gr3": 18,  "ms_gr3": 0.5,   "triples_m3": 76076,     "e_ge3": 18,  "ucand_gr2": 1,    "ms_gr2": 0.2},
+    {"name": "atq_gf27",         "short": "ATQ GF(2^7)",  "n": 21, "t": 101,  "u4_gr3": 48,  "ub9_gr3": 42,  "ms_gr3": 0.9,   "triples_m3": 171700,    "e_ge3": 34,  "ucand_gr2": 18,   "ms_gr2": 0.4},
+    {"name": "giga_gf29",        "short": "GF(2^9)",      "n": 27, "t": 159,  "u4_gr3": 81,  "ub9_gr3": 78,  "ms_gr3": 2.3,   "triples_m3": 669920,    "e_ge3": 46,  "ucand_gr2": 38,   "ms_gr2": 1.0},
+    {"name": "giga_gf210_khor",  "short": "GF(2^10)k",    "n": 30, "t": 155,  "u4_gr3": 152, "ub9_gr3": 282, "ms_gr3": 2.2,   "triples_m3": 620620,    "e_ge3": 282, "ucand_gr2": 420,  "ms_gr2": 2.2},
+    {"name": "giga_gf210",       "short": "GF(2^10)",     "n": 30, "t": 183,  "u4_gr3": 101, "ub9_gr3": 81,  "ms_gr3": 3.1,   "triples_m3": 1021384,   "e_ge3": 73,  "ucand_gr2": 18,   "ms_gr2": 1.5},
+    {"name": "wang_gf210",       "short": "Wang GF2^10",  "n": 30, "t": 185,  "u4_gr3": 171, "ub9_gr3": 303, "ms_gr3": 3.3,   "triples_m3": 1055240,   "e_ge3": 145, "ucand_gr2": 239,  "ms_gr2": 3.7},
+    {"name": "giga_gf211",       "short": "GF(2^11)",     "n": 33, "t": 213,  "u4_gr3": 129, "ub9_gr3": 72,  "ms_gr3": 4.0,   "triples_m3": 1610564,   "e_ge3": 72,  "ucand_gr2": 13,   "ms_gr2": 1.6},
+    {"name": "giga_gf212",       "short": "GF(2^12)",     "n": 36, "t": 241,  "u4_gr3": 156, "ub9_gr3": 93,  "ms_gr3": 6.9,   "triples_m3": 2332880,   "e_ge3": 93,  "ucand_gr2": 10,   "ms_gr2": 2.5},
+    {"name": "giga_gf213",       "short": "GF(2^13)",     "n": 39, "t": 293,  "u4_gr3": 210, "ub9_gr3": 180, "ms_gr3": 19.0,  "triples_m3": 4192244,   "e_ge3": 148, "ucand_gr2": 69,   "ms_gr2": 6.2},
+    {"name": "giga_gf214",       "short": "GF(2^14)",     "n": 42, "t": 315,  "u4_gr3": 208, "ub9_gr3": 180, "ms_gr3": 9.0,   "triples_m3": 5209260,   "e_ge3": 148, "ucand_gr2": 49,   "ms_gr2": 4.4},
+    {"name": "giga_gf215",       "short": "GF(2^15)",     "n": 45, "t": 361,  "u4_gr3": 250, "ub9_gr3": 226, "ms_gr3": 14.4,  "triples_m3": 7840920,   "e_ge3": 208, "ucand_gr2": 66,   "ms_gr2": 7.0},
+    {"name": "giga_gf216",       "short": "GF(2^16)",     "n": 48, "t": 383,  "u4_gr3": 217, "ub9_gr3": 153, "ms_gr3": 15.4,  "triples_m3": 9363584,   "e_ge3": 145, "ucand_gr2": 28,   "ms_gr2": 6.7},
+    {"name": "wang_ham15_h8",    "short": "ham15_h8",     "n": 58, "t": 95,   "u4_gr3": 114, "ub9_gr3": 648, "ms_gr3": 1.2,   "triples_m3": 142880,    "e_ge3": 45,  "ucand_gr2": 1430, "ms_gr2": 4.3},
+    {"name": "wang_qcla_mod7_b2","short": "qcla_m7_b2",   "n": 59, "t": 100,  "u4_gr3": 72,  "ub9_gr3": 171, "ms_gr3": 0.7,   "triples_m3": 166650,    "e_ge3": 44,  "ucand_gr2": 614,  "ms_gr2": 1.8},
+    {"name": "giga_qcla_mod7",   "short": "qcla_m7",      "n": 84, "t": 153,  "u4_gr3": 105, "ub9_gr3": 252, "ms_gr3": 6.2,   "triples_m3": 596904,    "e_ge3": 58,  "ucand_gr2": 1099, "ms_gr2": 11.2},
+    {"name": "giga_gf232",       "short": "GF(2^32)",     "n": 96, "t": 1177, "u4_gr3": 867, "ub9_gr3": 764, "ms_gr3": 305.9, "triples_m3": 271755176, "e_ge3": 746, "ucand_gr2": 241,  "ms_gr2": 210.8}
+  ]
+}

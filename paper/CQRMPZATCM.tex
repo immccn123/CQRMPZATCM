@@ -39,6 +39,14 @@
     pdfkeywords={quantum circuit optimization, T-count minimization, Reed-Muller codes, coset-quotient projection, k-XOR, meet-in-the-middle, representative families}
 }
 
+% --- Balanced Float Placement (Avoid Sparse/Orphan Float Pages) ---
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.82}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{2}
+\setcounter{totalnumber}{3}
+
 % --- Section & Paragraph Styling ---
 \titleformat{\section}
   {\sffamily\bfseries\large\color{accentdark}}
@@ -46,31 +54,29 @@
   {0.6em}
   {}
   [\vspace{-0.35em}\textcolor{rulegray}{\rule{\linewidth}{0.5pt}}]
-\titlespacing*{\section}{0pt}{1.55em}{0.65em}
+\titlespacing*{\section}{0pt}{1.45em}{0.6em}
+\newcommand{\sectionbreak}{\clearpage}
+\setcounter{tocdepth}{2}
 
 \titleformat{\subsection}
   {\sffamily\bfseries\normalsize\color{slateink}}
   {\textcolor{accent}{\thesubsection}}
   {0.55em}
   {}
-\titlespacing*{\subsection}{0pt}{1.15em}{0.4em}
+\titlespacing*{\subsection}{0pt}{1.05em}{0.35em}
 
 \titleformat{\paragraph}[runin]
   {\sffamily\bfseries\small\color{accent}}
   {}
   {0pt}
   {}
-\titlespacing*{\paragraph}{0pt}{0.75em}{0.6em}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.55em}
 
-% --- Running Header & Footer ---
+% --- Clean Footer Only (No Running Header) ---
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
-\fancyhead[L]{\sffamily\footnotesize\color{muted}Coset-Quotient Reed--Muller Projection}
-\fancyhead[R]{\sffamily\footnotesize\color{muted}\nouppercase{\leftmark}}
 \fancyfoot[R]{\sffamily\bfseries\footnotesize\color{accent}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
 \fancypagestyle{plain}{
@@ -86,8 +92,8 @@
   labelsep=period,
   skip=6pt
 }
-\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=4pt,label=\textcolor{accent}{\scriptsize$\blacksquare$}}
-\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=4pt,label=\textsf{\textcolor{accent}{\arabic*.}}}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt,label=\textcolor{accent}{\scriptsize$\blacksquare$}}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt,label=\textsf{\textcolor{accent}{\arabic*.}}}
 
 % --- Editorial Theorem & Proof Styling ---
 \newtheoremstyle{editorial}
@@ -107,8 +113,8 @@
   borderline west={2.2pt}{0pt}{accent},
   boxrule=0pt,
   arc=0pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  before skip=9pt, after skip=8pt
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=8pt, after skip=7pt
 }
 \tcolorboxenvironment{lemma}{
   enhanced,
@@ -118,8 +124,19 @@
   borderline west={2.2pt}{0pt}{muted},
   boxrule=0pt,
   arc=0pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  before skip=9pt, after skip=8pt
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=8pt, after skip=7pt
+}
+\tcolorboxenvironment{proposition}{
+  enhanced,
+  breakable,
+  colback=accenttint,
+  colframe=accenttint,
+  borderline west={2.2pt}{0pt}{accentdark},
+  boxrule=0pt,
+  arc=0pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=8pt, after skip=7pt
 }
 
 \renewcommand{\proofname}{\sffamily\bfseries\itshape\color{muted}Proof}
@@ -136,22 +153,19 @@
 
 % --- Custom Left-Aligned Editorial Title Block ---
 \noindent\textcolor{accent}{\rule{\linewidth}{2.2pt}}\par
-\vspace{0.9em}
+\vspace{0.85em}
 {\raggedright\noindent\sffamily\bfseries\fontsize{17.5}{22}\selectfont\color{accentdark}%
 Coset-Quotient Reed--Muller Projection for\par
-Zero-Ancilla $T$-Count Minimization\par
-\vspace{0.25em}
-\noindent\fontsize{13.2}{17.5}\selectfont\color{slateink}%
-Expected-$O(m)$ 4-Cube Optimization and Exact Weight-23/24 Search\par}
-\vspace{0.7em}
+Zero-Ancilla $T$-Count Minimization\par}
+\vspace{0.65em}
 \noindent{\sffamily\bfseries\normalsize\color{accentdark}Youxi Luo}\par
 \vspace{0.15em}
 \noindent{\sffamily\footnotesize\color{muted}Independent Researcher}\par
-\vspace{0.25em}
+\vspace{0.2em}
 \noindent{\sffamily\footnotesize\color{muted}\today}\par
-\vspace{0.55em}
+\vspace{0.5em}
 \noindent\textcolor{rulegray}{\rule{\linewidth}{0.5pt}}\par
-\vspace{0.9em}
+\vspace{0.85em}
 
 \begin{tcolorbox}[
   enhanced,
@@ -161,66 +175,69 @@ Expected-$O(m)$ 4-Cube Optimization and Exact Weight-23/24 Search\par}
   borderline west={2.6pt}{0pt}{accent},
   boxrule=0.4pt,
   arc=1.5pt,
-  left=11pt, right=11pt, top=9pt, bottom=9pt,
-  before skip=0pt, after skip=12pt
+  left=11pt, right=11pt, top=8pt, bottom=8pt,
+  before skip=0pt, after skip=10pt
 ]
-{\sffamily\bfseries\footnotesize\color{accent}ABSTRACT}\par\vspace{0.35em}
+{\sffamily\bfseries\footnotesize\color{accent}ABSTRACT}\par\vspace{0.3em}
 \small
-Zero-ancilla $T$-count minimization of Clifford+$T$ phase polynomials reduces to decoding punctured Reed--Muller codes $\RM^*(n-4,n)$. Existing 1D parity-shift compilers (TODD, FastTODD, VarTODD) empirically stall on dense benchmarks once shift nullity collapses to an observed floor ($\approx 2.0$), whereas anchored 4-cube local searches suffer a rapid accepted-move-rate collapse with qubit count $n$. We introduce \textbf{Coset-Quotient Reed--Muller Projection} over quotient spaces $\F^n/K$ ($d=\dim K\in\{2,3\}$). For $d=3$, a branchless RREF linear homomorphism and occupancy-table scan compute globally optimal 4-cube moves (natively capturing the punctured odd-weight-15 zero-coset bonus) and optimal even-cardinality $W$-invariant codewords in \textbf{expected $O(m+1)$ time} ($2.13\times\text{--}2.35\times$ faster than sorting). For $d=2$, we characterize $\RM(n-4,n)^U$ as even-weight, zero-XOR-sum subsets of $\F^n/U$, fibering all Kasami--Tokura weight-23/24 codewords via their unique 2D stabilizer ($n\ge 6$), and resolving their thresholded search complexity: an expected-$O(m+1)$ \emph{exact dominance reduction} handles all threshold-feasible empty-coset RM24 candidates without enumeration (and unconditionally dominates all empty-coset RM24 candidates for $k\ge 5$); the all-active case rules out expected $O(m^{3-\varepsilon})$-time algorithms under the randomized sparse $k$-XOR conjecture; and our \emph{Balanced-Split MITM} with online weight-ordered Monien Depth-3 Avoidance-Tree buckets (deterministic $O(1)$ per-bucket disjoint lookup) runs in expected $O(m^3)$ worst-case time while pruning $2{,}777\times\text{--}25{,}421\times$ losslessly on non-zero Phase-1 instances (and eliminating 100\% of Phase-1 triples on three further circuits, running in $0.2\text{--}1.5\,\mu\mathrm{s}/U$). In our archived certified run, stacking directly on unmodified 16-seed official \texttt{VarTODD} C++ outputs strictly reduces 10/14 $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ circuits ($-58$ $T$-gates total: $909\to 871$ on the Vandaele suite and $727\to 707$ on the Khoruzhii \texttt{PolyTof} suite); taking the row-wise best across direct \texttt{VarTODD} stacking and full-signature TODD stacking cuts aggregate Vandaele $T$-count from $955$ (published \texttt{VarTODD} CSV) to $\mathbf{785}$ ($-17.8\%$; an independent wall-clock rerun reduces 12/14 circuits by $-52$ $T$-gates and reaches $793$, $-17.0\%$), verified across a five-tier algebraic, M\"obius-complete, and Qiskit/PyZX audit.
-
-\vspace{0.55em}
+Zero-ancilla $T$-count minimization of Clifford+$T$ phase polynomials reduces to decoding punctured Reed--Muller codes $\RM^*(n-4,n)$. Classical 1D parity-shift compilers (TODD, FastTODD, VarTODD) stall once shift nullity collapses, whereas anchored 4-cube sampling suffers rapid hit-rate decay with qubit count $n$ and cannot execute second-minimum weight-23/24 codewords in one step. We introduce \textbf{Coset-Quotient Reed--Muller Projection}: projecting parity vectors onto quotient spaces $\F^n/K$ ($d=\dim K\in\{2,3\}$) collapses exponentially large codeword neighborhoods into exact combinatorial problems. For fixed $d=3$, a branchless RREF projection solves optimal 4-cubes and $W$-invariant moves in expected $O(m+1)$ time. For fixed $d=2$, we prove every weight-24 codeword has a unique 2D stabilizer ($n\ge 6$) and establish a fine-grained complexity characterization of thresholded 2D search via Top-5 empty-coset dominance, conditional $5/6$-XOR lower bounds ruling out expected $O(m^{3-\varepsilon})$ algorithms, and Balanced-Split MITM with Monien avoidance-tree buckets. Across entire Grassmannians, local occupancy cores yield complete, zero-sampling search over $\Gr(3,n)$ and $\Gr(2,n)$ with difference-degree pruning $F(U)\ge 2r+2$. In Lean~4.36.0, \textbf{40 algebraic, combinatorial, gadget-reduction, and abstract data-structure theorems} are formally verified. Empirically, our engine improves \textbf{14 published frontier benchmarks} ($-44$ $T$-gates total, 14/14 hitting optimal fixed-parity-set $T$-depth $\lceil T/n\rceil$), while millisecond Grassmannian certification up to $n=96$ and an incremental exact-harvest ablation suggest that, under the tested neighborhoods and budgets, escaping $\Delta m\ge 0$ plateaus rather than missed strict drops is the primary practical obstacle.
+\vspace{0.45em}
 \noindent\textcolor{rulegray}{\rule{\linewidth}{0.4pt}}\par
-\vspace{0.35em}
+\vspace{0.3em}
 \noindent{\sffamily\bfseries\footnotesize\color{accent}KEYWORDS}\hspace{0.5em}{\footnotesize\color{muted}Quantum circuit compilation; $T$-count minimization; Reed--Muller codes; coset-quotient projection; fine-grained $k$-XOR complexity; meet-in-the-middle; Monien representative trees.}
 \end{tcolorbox}
 
+\clearpage
+{\let\sectionbreak\relax
+\tableofcontents}
+
+% ====================================================================
 \section{Introduction}
-In fault-tolerant quantum computing, non-Clifford $T$-gates ($T=\mathrm{diag}(1,e^{i\pi/4})$) dominate physical qubit and space-time overhead via magic-state distillation~\cite{bravyi2012magic}. Amy and Mosca~\cite{amy2019tcount} proved that zero-ancilla $T$-count minimization of an $n$-qubit $\{\mathrm{CNOT},T\}$ phase polynomial $P\subset\F^n\setminus\{0\}$ is equivalent to minimum-distance decoding of the punctured binary Reed--Muller code $\RM^*(n-4,n)$ (symmetric Waring rank of a degree-3 Boolean tensor over $\F$).
+% ====================================================================
+In fault-tolerant quantum computing, non-Clifford $T$-gates ($T=\mathrm{diag}(1,e^{i\pi/4})$) dominate physical qubit and space-time overhead via magic-state distillation~\cite{bravyi2012magic}. Amy and Mosca~\cite{amy2019tcount} proved that zero-ancilla $T$-count minimization of an $n$-qubit $\{\mathrm{CNOT},T\}$ phase polynomial $P\subset\F^n\setminus\{0\}$ ($|P|=m$) is equivalent to minimum-distance decoding of the punctured binary Reed--Muller code $\RM^*(n-4,n)$ (symmetric Waring rank of a degree-3 Boolean tensor over $\F$).
 
-\paragraph{Landscape and Concurrent Work.}
-Classical algebraic compilers rely on greedy 1D parity-shift reductions: TODD~\cite{heyfron2018efficient}, FastTODD~\cite{vandaele2024lower}, and ZX-calculus optimizers such as PyZX~\cite{kissinger2020reducing,kissinger2020pyzx}, while AlphaTensor-Quantum~\cite{ruiz2025quantum} uses deep reinforcement learning. Recently, three significant advances pushed zero-ancilla compilation further:
-\begin{itemize}
-    \item \texttt{PolyTof} (Khoruzhii, Gel\ss, and Pokutta~\cite{khoruzhii2025polytof}) couples bilinear CP-rank flip graphs~\cite{kauers2023flip} with Waring/TODD post-optimization to produce low-rank arithmetic front-ends (reaching $T=59$ on $\mathrm{GF}(2^5)$ and $T=77$ on $\mathrm{GF}(2^6)$).
-    \item \texttt{VarTODD}~\cite{vartodd2026} uses LLM-guided evolutionary search to evolve improved TODD/TOHPE heuristic policies over 1D parity shifts, improving over FastTODD on standard Vandaele/Khoruzhii matrices.
-    \item \texttt{tcount-rm-lns} (Wang~\cite{wang2026tcount}) escapes 1D TODD local minima by combining full-signature TODD nullspace walks with \emph{anchored Reed--Muller 4-cube sampling}.
-\end{itemize}
+\paragraph{Landscape and Bottlenecks.}
+Classical algebraic compilers rely on greedy 1D parity-shift reductions: TODD~\cite{heyfron2018efficient}, FastTODD~\cite{vandaele2024lower}, and ZX-calculus optimizers~\cite{kissinger2020reducing,kissinger2020pyzx}, while AlphaTensor-Quantum~\cite{ruiz2025quantum} uses deep reinforcement learning. Recently, three specialized zero-ancilla methods advanced the frontier:
+\texttt{PolyTof}~\cite{khoruzhii2025polytof} couples bilinear CP-rank flip graphs~\cite{kauers2023flip} with Waring/TODD post-optimization;
+\texttt{GigaEvo-VarTODD}~\cite{vartodd2026} uses LLM-guided evolution to learn 1D TODD/TOHPE policies up to $\mathrm{GF}(2^{16})$;
+and \texttt{tcount-rm-lns}~\cite{wang2026tcount} escapes 1D TODD local minima via full-signature nullspace walks and \emph{anchored Reed--Muller 4-cube sampling}, improving 11 \texttt{AlphaTensor-Quantum} \texttt{no\_gadgets} circuits.
 
-Despite these advances, two practical and algebraic bottlenecks remain open:
-(i) \textbf{Observed 1D Nullspace Floor Collapse}: pure 1D shift methods (TODD, FastTODD, VarTODD) empirically stall on our dense arithmetic and random benchmarks around $m \lesssim \binom{n}{2}$, where $\overline{\dim\ker(M_z)}$ drops to an observed floor ($\approx 2.0\text{--}2.2$) with zero reducible shift directions;
-(ii) \textbf{Sampling Collapse and Stabilizer Obstruction in RM Search}: sampling anchored 4-cubes $p_0 + \langle d_0,d_1,d_2,d_3\rangle$ misses almost all valid moves on our tested arithmetic benchmarks once $n \ge 15$, and even exact 4-cube search can never traverse second-minimum weight-23/24 codewords of $\RM^*(n-4,n)$ in one step because their translation stabilizer has dimension exactly 2.
+Two structural bottlenecks remain:
+(i) \emph{1D nullspace floor collapse}---pure 1D shift methods empirically stall on dense arithmetic benchmarks around $m\lesssim\binom{n}{2}$, where $\overline{\dim\ker(M_z)}$ collapses to $\approx 2.0\text{--}2.2$ with zero reducible shifts; and
+(ii) \emph{sampling collapse and stabilizer obstruction}---anchored 4-cube sampling misses nearly all valid moves on our tested arithmetic circuits once $n\ge 15$, and even exact 4-cube search can never execute second-minimum weight-23/24 codewords of $\RM^*(n-4,n)$ in one step because their translation stabilizer has dimension exactly~2.
 
-\paragraph{Contributions.}
-We introduce a unified \textbf{Coset-Quotient Reed--Muller Projection} framework complementary to CP front-ends (\texttt{polytof}) and 1D TODD policy learners (\texttt{VarTODD}):
+\paragraph{Contributions and Roadmap.}
+We introduce a unified \textbf{Coset-Quotient Reed--Muller Projection} framework complementary to CP front-ends, RL solvers, and 1D shift learners:
 \begin{enumerate}
-    \item \textbf{Expected-$O(m)$ 3D Coset-Quotient Global Projection (Theorem~\ref{thm:3d_om})}: Replacing lexicographic coset sorting with a branchless 3-pivot RREF linear homomorphism, generation-stamped open-addressing occupancy counting, and a single linear scan solves both the globally optimal 4-cube (across $\binom{2^{n-3}}{2}$ candidates, natively capturing punctured odd-weight-15 zero-coset reductions) and the globally optimal even-weight $W$-invariant codeword in expected $O(m)$ time ($2.13\times\text{--}2.35\times$ faster than $O(m\log m)$ sorting).
-    \item \textbf{Algebraic Characterization \& Exact Complexity Resolution of Weight-23/24 $\RM(n-4,n)$ Search (Theorems~\ref{thm:2d_char}--\ref{thm:2d_complex})}: We prove that the $U$-invariant subcode $\RM(n-4,n)^U$ is isomorphic to even-weight, zero-XOR-sum subsets of $\F^n/U$, fibering 100\% of weight-23/24 codewords via the unique 2D translation stabilizer of their unpunctured supports. We establish a sharp complexity characterization: an expected-$O(m)$ \emph{exact dominance reduction} eliminates all empty-coset RM24 candidates in joint RM16/RM24 search; all-active moves admit linear-size forward reductions from 6-XOR and 5-XOR (ruling out expected $O(m^{3-\varepsilon})$-time algorithms under the randomized sparse $k$-XOR conjecture~\cite{dinur2021fine}); and our \emph{Balanced-Split Meet-in-the-Middle} with \emph{Depth-3 Avoidance-Tree Buckets} (specializing Monien's representative-set branching tree~\cite{monien1985how,fomin2016efficient} to online weight-ordered $(3,3)$-disjoint lookup in $\le 4$ node visits) solves exact improving Case $(0,0)$ search in expected $O(m + k_{\le 0}^3 + k_- k_{\le 0} k_1 + k_{\le -3} k_1^2)$ time---matching $O(m^3)$ in the worst case while achieving $2{,}777\times\text{--}25{,}421\times$ lossless pruning on non-zero Phase-1 instances (and 100\% Phase-1 elimination on three further circuits, running in $0.2\text{--}1.5\,\mu\mathrm{s}$ per 2D subspace).
-    \item \textbf{Controlled 4-Way Policy Duel}: Inside an identical Rust engine and FastTODD backend under matched wall-clock budgets, we compare four search policies isolating quotient projection (achieving $3.6\times\text{--}91.9\times$ higher accepted-move-to-attempt ratio than anchored 4-cubes in our archived run, and $4.3\times\text{--}22.7\times$ on an independent rerun across all six suites), punctured zero-cosets, and a 3D+2D-RM24 hybrid policy (executing strictly improving weight-23/24 moves on all six suites in both runs, attaining the lowest mean $T$-count on 5/6 suites in the archived run and 4/6 on the independent rerun).
-    \item \textbf{Direct Stacking on Official \texttt{VarTODD} C++ Outputs \& Five-Tier Verification}: Stacking directly on actual final output matrices of the unmodified 16-seed official \texttt{VarTODD} C++ engine strictly reduces 10/14 $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ circuits ($-58$ $T$-gates total, reaching $\mathbf{79}$ on Vandaele $\mathrm{GF}(2^6)$, $\mathbf{131}$ on $\mathrm{GF}(2^8)$, $\mathbf{139}$ on Khoruzhii $\mathrm{GF}(2^9)$, and $\mathbf{161}$ on $\mathrm{GF}(2^{10})$); combined with stacking on full-signature TODD floors ($\mathbf{47}$ on Vandaele $\mathrm{GF}(2^5)$, $\mathbf{118}$ on 61-qubit \texttt{adder\_8}), every circuit is verified under a rigorous five-tier algebraic, M\"obius-complete, and independent Qiskit~2.6.3 / PyZX~0.10.9 audit~\cite{javadi2024quantum,kissinger2020pyzx}.
+    \item \textbf{Algebraic Hierarchy \& Fixed-Subspace Exact Algorithms (\S\ref{sec:hierarchy}--\ref{sec:rm24_grass})}: Expected-$O(m+1)$ global 3D projection for optimal 4-cubes (with punctured zero-coset bonus) and multi-coset $W$-invariant codewords (Theorem~\ref{thm:3d_om}); exact characterization of $\RM(n-4,n)^U$ and unique 2D stabilizer of weight-23/24 codewords (Theorem~\ref{thm:2d_char}); and a fine-grained complexity characterization of thresholded 2D weight-23/24 search via Top-5 empty-coset dominance, conditional 5/6-XOR lower bounds, and Balanced-Split MITM with Monien Depth-3 Avoidance-Tree buckets (Theorem~\ref{thm:2d_complex}), extending directly to Top-$(2r-1)$ and exact 2D-RM32 search (Appendix~\ref{app:rm32}).
+    \item \textbf{Exact Global Grassmannian Cores \& Lean~4 Formalization (\S\ref{sec:rm24_grass})}: Complete, zero-sampling candidate generation over all of $\Gr(3,n)$ (parallelogram cores + lossless 2D$\to$3D dual extension) and $\Gr(2,n)$ (3-point affine cores + difference-degree bound $F(U)\ge 2r+2$, pruning $\binom{m+1}{3}$ by up to $1.13\times 10^6\times$; Theorem~\ref{thm:grassmannian}), accompanied by \textbf{40 Lean~4.36.0 theorems} verifying the core algebraic, combinatorial, reduction-gadget, and abstract tree invariants.
+    \item \textbf{Frontier Improvements \& Landscape Diagnosis (\S\ref{sec:exp})}: Initialized from published frontier matrices~\cite{ruiz2025quantum,wang2026tcount,vartodd2026}, our 128-qubit engine improves \textbf{14 benchmarks} ($\mathbf{-44}$ $T$-gates total, 14/14 achieving exact optimal fixed-parity-set $T$-depth $\lceil T/n\rceil$ under matroid partitioning~\cite{amy2014polynomial}); unified single-run protocols reach $\mathbf{779}$ on Vandaele and $\mathbf{699}$ on \texttt{PolyTof}; and exact Grassmannian certifiers plus an incremental $O(|D|\cdot m)$ exact-harvest ablation verify multi-neighborhood local minimality up to $n=96$ ($\mathrm{GF}(2^{32})$) and suggest that, under the tested neighborhoods and budgets, $\Delta m\ge 0$ plateau traversal rather than missed strict drops is the primary practical obstacle.
 \end{enumerate}
+To keep the main body self-contained and concise, complete mathematical proofs (Appendix~\ref{app:proofs}), higher-weight RM32 extensions (Appendix~\ref{app:rm32}), extended micro-benchmarks, policy duels, and per-circuit tables (Appendix~\ref{app:experiments}), and our five-tier verification taxonomy with $\Z/8\Z$ M\"obius completeness (Appendix~\ref{app:verif}) are deferred to the Appendices.
 
-\section{Preliminaries and the Coset-Quotient Hierarchy}
-A diagonal $\{\mathrm{CNOT},T\}$ circuit on $n$ qubits with parity set $P = \{v_1,\dots,v_m\}\subset\F^n\setminus\{0\}$ implements $U_P|x\rangle = \exp(i\frac{\pi}{4}\sum_{r=1}^m (v_r\cdot x \bmod 2))|x\rangle$. Two parity sets $P, P'$ implement the identical unitary modulo diagonal Clifford gates ($S, S^\dagger, Z, \mathrm{CZ}$) and global phase if and only if they share the exact \emph{Full Signature} over $\F$:
+% ====================================================================
+\section{The Coset-Quotient Hierarchy and 3D Projection}\label{sec:hierarchy}
+% ====================================================================
+A diagonal $\{\mathrm{CNOT},T\}$ circuit on $n$ qubits with parity set $P = \{v_1,\dots,v_m\}\subset\F^n\setminus\{0\}$ implements $U_P|x\rangle = \exp(i\frac{\pi}{4}\sum_{r=1}^m (v_r\cdot x \bmod 2))|x\rangle$. Two parity sets $P, P'$ implement the same unitary modulo diagonal Clifford gates ($S, S^\dagger, Z, \mathrm{CZ}$) and global phase iff they share the exact \emph{Full Signature} over $\F$:
 \begin{equation}\label{eq:fullsig}
     L_i(P) = \bigoplus_{v\in P} v_i, \qquad Q_{ij}(P) = \bigoplus_{v\in P} v_i v_j\;(i<j), \qquad T_{ijk}(P) = \bigoplus_{v\in P} v_i v_j v_k\;(i<j<k),
 \end{equation}
-equivalently $P \triangle P' \in \RM^*(n-4, n) = \{C\setminus\{0\} : C\in\RM(n-4,n)\}$~\cite{amy2019tcount}. Specifically,~\eqref{eq:fullsig} checks orthogonality of $P\triangle P'$ against all positive-degree monomials of degree $\le 3$; assigning the punctured coordinate at $0$ so that the unpunctured support has even cardinality also enforces orthogonality to the constant monomial $1\in\RM(3,n)$, yielding a unique unpunctured codeword in $\RM(n-4,n)=\RM(3,n)^\perp$ and establishing unitary equivalence modulo diagonal Clifford gates ($S, S^\dagger, Z, \mathrm{CZ}$) and global phase.
+equivalently $P \triangle P' \in \RM^*(n-4, n) = \{C\setminus\{0\} : C\in\RM(n-4,n)\}$~\cite{amy2019tcount} (assigning the punctured coordinate at $0$ to give even unpunctured cardinality uniquely lifts $P\triangle P'$ to $\RM(n-4,n)=\RM(3,n)^\perp$).
 
 For any $d$-dimensional linear subspace $K \subset \F^n$, let $\pi_K : \F^n \to V_K = \F^n / K \cong \F^{n-d}$ be the canonical $\F$-linear quotient homomorphism obtained by computing the reduced row echelon form (RREF) basis $\{b_1,\dots,b_d\}$ of $K$ with pivot bits $p_1<\dots<p_d$ and clearing those $d$ pivot bits in $d$ branchless bit operations:
 \begin{equation}\label{eq:rref_proj}
     \pi_K(x) = x \oplus \bigoplus_{\ell=1}^d x_{p_\ell} b_\ell.
 \end{equation}
-The map~\eqref{eq:rref_proj} is an \emph{exact $\F$-linear homomorphism} ($\pi_K(x\oplus y)=\pi_K(x)\oplus\pi_K(y)$ with $\ker(\pi_K)=K$, mapping $0+K \mapsto 0$) computable directly in $O(d)$ branchless word operations without scanning $2^d$ coset elements or sorting $m$ vectors (note that selecting pivots from the most significant bit yields the lexicographically minimal coset representative linearly as well).
+Taking the $d$-th directional derivative $D_K f(s) = \sum_{u\in K} f(s+u)$ of any cubic test function $f\in\RM(3,n)$ drops its degree to $\le 3 - d$, unifying all algebraic $T$-count operators into one exact hierarchy (Table~\ref{tab:hierarchy}).
 
 \paragraph{Computational Model.}
-For asymptotic complexity analysis we adopt the standard word-RAM model with machine word length $w = \Omega(\log(m+1) + n)$ (so bitwise operations on $n$-bit parity vectors take $O(1)$ time, naturally encompassing the sparse $k$-XOR regime $n-2 = \Theta(\log m)$ of Theorem~\ref{thm:2d_complex}; for arbitrary $n > w$, all vector-level bounds scale by $\lceil n/w\rceil$). Our Rust implementation uses 64-bit packed integers (\texttt{u64}), supporting $n \le 64$ directly in single-word operations. Throughout, expected $O(1)$ dictionary operations hold under universal hashing with chaining, or under linear-probing open addressing with 5-wise independent hashing at bounded load factor~\cite{pagh2011linear}; operations inside each XOR bucket of Lemma~\ref{lem:avoid} are \emph{deterministic worst-case $O(1)$}; consequently, the overall hash-based MITM runtime in Theorem~\ref{thm:2d_complex}(3) is an expected-time bound rather than a deterministic worst-case bound.
+We use the word-RAM model with word length $w = \Omega(\log(m+1)+n)$ and expected-$O(1)$ dictionary operations (universal chaining or 5-wise independent linear probing~\cite{pagh2011linear}); Monien avoidance-tree bucket operations are deterministic $O(1)$. Our standalone Rust implementations use packed \texttt{u64} ($n\le 64$) and \texttt{u128} ($n\le 128$, $m\le 2{,}048$) parity vectors.
 
-Taking the $d$-th directional derivative $D_K f(s) = \sum_{u\in K} f(s+u)$ of any cubic test function $f\in\RM(3,n)$ drops its degree to $\le 3 - d$, unifying all algebraic $T$-count operators into one exact hierarchy (Table~\ref{tab:hierarchy}):
-
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
-\caption{Exact Coset-Quotient Algebraic Hierarchy for the $K$-invariant subcode $\RM(n-4,n)^K = \{\pi_K^{-1}(S) : S\subseteq\F^n/K\} \cap \RM(n-4,n)$.}
+\caption{Exact Coset-Quotient Algebraic Hierarchy for $\RM(n-4,n)^K = \{\pi_K^{-1}(S) : S\subseteq\F^n/K\} \cap \RM(n-4,n)$.}
 \label{tab:hierarchy}
-\small
+\footnotesize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}cccccc@{}}
 \toprule
@@ -235,43 +252,213 @@ $d=1$ & $2$ & $2$ (quad.) & Quadratic parity-check $\ker(M_z)$ & TODD / FastTODD
 }
 \end{table}
 
-\section{Expected-\texorpdfstring{$O(m)$}{O(m)} 3D Coset-Quotient Global Projection}
 \begin{theorem}[Expected-$O(m)$ Global 3D Coset-Quotient Projection]\label{thm:3d_om}
-Assume $n \ge 4$ (so $|\F^n/W| = 2^{n-3} \ge 2$) and fix any 3D linear subspace $W = \langle w_1, w_2, w_3 \rangle \subset \F^n$. For each coset $c\in\F^n/W$, define its occupancy $h_W(c) = |P \cap \pi_W^{-1}(c)|$ and exact marginal flip cost
-\begin{equation}
-    \mathrm{cost}_W(c) = \begin{cases} 7 - 2 h_W(0), & c = 0 \quad (\text{punctured zero-coset}),\\ 8 - 2 h_W(c), & c \neq 0. \end{cases}
-\end{equation}
-In the word-RAM model ($w = \Omega(\log(m+1) + n)$) with expected $O(1)$ dictionary operations, computing $\pi_W(x)$ via~\eqref{eq:rref_proj}, accumulating $h_W(c)$ into a generation-stamped table, and performing a single linear scan over the $\le m$ occupied entries plus $c=0$ simultaneously finds in \textbf{expected $O(m+1)$ time} (zero sorting):
+Fix $n \ge 4$ and a 3D subspace $W = \langle w_1, w_2, w_3 \rangle \subset \F^n$. For each coset $c\in\F^n/W$, let $h_W(c) = |P \cap \pi_W^{-1}(c)|$ and define marginal flip costs $\mathrm{cost}_W(0) = 7 - 2 h_W(0)$ (punctured zero-coset) and $\mathrm{cost}_W(c) = 8 - 2 h_W(c)$ ($c\neq 0$). Evaluating $\pi_W(x)$ via~\eqref{eq:rref_proj}, accumulating $h_W(c)$ in a generation-stamped table, and scanning the $\le m$ occupied entries plus $c=0$ simultaneously finds in \textbf{expected $O(m+1)$ time}:
 \begin{enumerate}
-    \item The globally minimum-cost affine 4-cube $Q^* = \pi_W^{-1}(\{c_1, c_2\})$ across all $\binom{2^{n-3}}{2} = \Theta(2^{2n-6})$ candidates parallel to $W$, with $\Delta m(Q^*) = \mathrm{cost}_W(c_1) + \mathrm{cost}_W(c_2)$ (tracking only the minimum and second-minimum cosets);
-    \item The globally minimum-cost $W$-invariant codeword $\pi_W^{-1}(S^*)$ across all $2^{2^{n-3}-1}$ even-cardinality coset unions (taking all negative-cost cosets, and if their count is odd, either dropping the least-negative or adding the smallest non-negative coset).
+    \item The minimum-cost affine 4-cube $Q^* = \pi_W^{-1}(\{c_1, c_2\})$ across all $\binom{2^{n-3}}{2} = \Theta(2^{2n-6})$ parallel candidates, with $\Delta m(Q^*) = \mathrm{cost}_W(c_1) + \mathrm{cost}_W(c_2)$;
+    \item The minimum-cost $W$-invariant codeword $\pi_W^{-1}(S^*)$ across all $2^{2^{n-3}-1}$ even-cardinality coset unions.
 \end{enumerate}
 \end{theorem}
-\begin{proof}
-Choose coordinates $(x_1,\dots,x_{n-3}, z_1, z_2, z_3)$ aligned with $(\F^n/W)\oplus W$. For sufficiency, any $f\in\RM(3,n)$ has $D_W f(s)$ of degree $\le 3-3 = 0$ (constant on $\F^n/W$), so $\sum_{x\in\pi_W^{-1}(S)} f(x) = |S|\cdot D_W f \equiv 0 \pmod 2$ whenever $|S|\equiv 0\pmod 2$. For necessity, the cubic monomial $f^*(x,z) = z_1 z_2 z_3 \in \RM(3,n)$ sums to $1$ on every coset $c+W$, so $\sum_{x\in\pi_W^{-1}(S)} f^*(x) = |S|\bmod 2$, forcing $|S|\equiv 0\pmod 2$. Because cosets are disjoint, $\Delta m(\pi_W^{-1}(S)) = \sum_{c\in S}\mathrm{cost}_W(c)$ is strictly separable. Each $\pi_W(x)$ takes 3 branchless XORs; inserting $m$ keys into a table of capacity $2^{\lceil\log_2(2m+8)\rceil}$ with a \texttt{touched} slot list takes expected $O(m+1)$ time; scanning \texttt{touched} (plus empty $c=0$ with cost $7$, and empty standard cosets with cost $8$) finds the optimal costs for $(c_1, c_2)$ and $S^*$ in $O(k+1) \le O(m+1)$ time. Whenever the optimal solution requires one or two empty coset representatives in $\F^n/W$, enumerating at most $m+2$ distinct elements of $\F^n/W$ (or until $\F^n/W$ is exhausted) and probing the occupancy table materializes the needed empty representatives in expected $O(m+1)$ time. Generation-tag clearing makes table reset $O(1)$ across subspaces.
-\end{proof}
 
-Crucially, the punctured zero-coset ($c=0$, weight $7$ instead of $8$) unlocks \emph{odd-parity} reductions $\Delta m = -1$ whenever $0\in Q^*$ and $|P\cap Q^*|=8$, impossible for non-linear 16-point 4-cubes.
+\paragraph{Intuition (Proof in Appendix~\ref{app:proofs}).}
+Since $D_W f$ is constant on $\F^n/W$ for all $f\in\RM(3,n)$ (and $1$ on $z_1z_2z_3$), $\pi_W^{-1}(S)$ is valid iff $|S|$ is even. Disjointness makes $\Delta m$ additive across cosets, so tracking the two lightest cosets solves all $\Theta(2^{2n-6})$ parallel 4-cubes in one linear pass ($133\text{--}682\,\mathrm{ns}/W$, $>2.3\times 10^6$ projections/s per core; Appendix~\ref{app:experiments}), while the punctured zero-coset (weight $7$ vs.\ $8$) unlocks odd-parity $\Delta m=-1$ moves.
 
-\section{Exact Search Complexity of Weight-23/24 \texorpdfstring{$\RM(n-4,n)$}{RM(n-4,n)} Codewords}
-For $n \ge 6$, by the Kasami--Tokura weight structure theorem~\cite{kasami1970weight}, the second-smallest nonzero weight of $\RM(n-4,n)$ is $1.5 d_{\min} = 24$ (punctured weight $23$ when $0\in C$), with every weight-24 codeword affine-equivalent to $x_1\cdots x_{n-6}(y_1 y_2 + y_3 y_4)$ on $\F^n$ (whereas for $n=5$, $\RM(1,5)$ has nonzero weights $\{16,32\}$).
+% ====================================================================
+\section{Weight-23/24 Search Complexity and Global Grassmannian Cores}\label{sec:rm24_grass}
+% ====================================================================
+
+\subsection{2D Quotient Characterization and Weight-23/24 Search Complexity}\label{sec:rm24_fixed}
+For $n\ge 6$, by the Kasami--Tokura weight structure theorem~\cite{kasami1970weight}, the second-smallest nonzero weight of $\RM(n-4,n)$ is $1.5 d_{\min} = 24$ (punctured weight $23$ when $0\in C$), with every weight-24 codeword affine-equivalent to $x_1\cdots x_{n-6}(y_1 y_2 + y_3 y_4)$.
 
 \begin{theorem}[Exact Characterization of $\RM(n-4,n)^U$ and Unique 2D Stabilizer]\label{thm:2d_char}
 Let $U\in\Gr(2,n)$ be any 2D linear subspace with RREF linear homomorphism $\pi_U : \F^n \to V = \F^n/U \cong \F^{n-2}$.
 \begin{enumerate}
-    \item For $n \ge 4$, a $U$-invariant set $C = \pi_U^{-1}(S)$ ($S\subseteq V$) belongs to $\RM(n-4,n)$ \textbf{if and only if}
-    \begin{equation}\label{eq:2d_cond}
-        |S| \equiv 0 \pmod 2 \qquad \text{and} \qquad \bigoplus_{s\in S} s = 0 \text{ in } V.
-    \end{equation}
-    \item For $n \ge 6$, let $C\in\RM(n-4,n)$ be any codeword whose \emph{unpunctured} support $S_C\subset\F^n$ has $|S_C|=24$, and let $H(C) = \{v\in\F^n : S_C + v = S_C\}$ be its translation stabilizer. Then $\dim H(C) = 2$ uniquely. Consequently, no 3D quotient projection can ever execute a weight-23/24 move in one step, whereas fibering over $U\in\Gr(2,n)$ partitions 100\% of weight-23/24 codewords into disjoint fibers $\{S\subset V : |S|=6,\;\bigoplus_{s\in S} s = 0\}$.
+    \item For $n \ge 4$, a $U$-invariant set $C = \pi_U^{-1}(S)$ ($S\subseteq V$) belongs to $\RM(n-4,n)$ \textbf{iff} $|S| \equiv 0 \pmod 2$ and $\bigoplus_{s\in S} s = 0$ in $V$.
+    \item For $n \ge 6$, every unpunctured weight-24 codeword $C\in\RM(n-4,n)$ has a unique translation stabilizer $H(C)=\{v\in\F^n : S_C+v=S_C\}$ of dimension $\dim H(C) = 2$. Hence no 3D projection can execute a weight-23/24 move in one step, whereas fibering over $U\in\Gr(2,n)$ partitions all weight-23/24 codewords into disjoint fibers $\{S\subset V : |S|=6,\;\bigoplus_{s\in S} s = 0\}$.
 \end{enumerate}
 \end{theorem}
-\begin{proof}
-(1) Choose coordinates $(x_1,\dots,x_{n-2}, z_1, z_2)$ aligned with $V\oplus U$. Any monomial $g(x)z_1^{a}z_2^{b}$ of total degree $\le 3$ vanishes mod~2 over each 4-point coset $s+U$ unless $a=b=1$, in which case $\deg(g)\le 1$ and $\sum_{s+U} g(x)z_1 z_2 = g(s)$. Summing over $s\in S$ vanishes for $g=1$ iff $|S|\equiv 0\pmod 2$, and for $g=x_j$ iff $\bigoplus_{s\in S} s_j = 0$.
-(2) Because the unpunctured support $S_C$ is a disjoint union of cosets of $H = H(C)$, $2^{\dim H} \mid |S_C| = 24$, forcing $\dim H \le 3$. If $\dim H = 3$, then $S_C$ would be the union of $24/8 = 3$ cosets of the 3D subspace $H$, violating the even-cardinality parity constraint $|S_C/H|\equiv 0\pmod 2$ of Theorem~\ref{thm:3d_om}. Hence $\dim H \le 2$. Conversely, by the Kasami--Tokura structure theorem~\cite{kasami1970weight}, every weight-24 codeword in $\RM(n-4,n)$ is affine-equivalent to $x_1\cdots x_{n-6}(y_1 y_2 + y_3 y_4)$, whose two free variables span a 2D invariant subspace, giving $\dim H \ge 2$ and thus $\dim H = 2$ uniquely. Note also that the unpunctured lift of any punctured weight-23/24 codeword is unique because every codeword in $\RM(n-4,n)$ has even total weight (orthogonality to $1\in\RM(3,n)$), uniquely determining the punctured coordinate at $0$. Any 6-set $S\subset V$ with $\bigoplus_{s\in S} s = 0$ cannot contain a zero-sum 4-subset (else the remaining 2 elements would coincide) and lifts via $\pi_U^{-1}(S)$ to a valid weight-24 (punctured 23 if $0\in S$) codeword.
+
+\paragraph{Intuition (Proof in Appendix~\ref{app:proofs}).}
+The stabilizer size $2^{\dim H}$ divides $24$, so $\dim H\le 3$; $\dim H=3$ yields $3$ cosets, violating Theorem~\ref{thm:3d_om}'s even-cardinality constraint, while Kasami--Tokura supplies a 2D invariant subspace, forcing $\dim H=2$ uniquely.
+
+Fix $U\in\Gr(2,n)$ with coset weights $w(0) = 3 - 2h_U(0) \in \{-3,-1,1,3\}$ and $w(c) = 4 - 2h_U(c) \in \{-4,-2,0,2,4\}$ ($c\neq 0$). Let $\mathcal{A} = \{c\in V : w(c) < 4\} = \{c : h_U(c)\ge 1\}\cup\{0\}$ ($k = |\mathcal{A}| \le m+1$) be stratified into $\mathcal{C}_{\le -3}$ ($w\le -3$, size $k_{\le -3}$), $\mathcal{N}$ ($w<0$, size $k_-$), $\mathcal{Z}$ ($w=0$, size $k_0$, $k_{\le 0}=k_-+k_0$), and $\mathcal{P}_+$ ($w>0$, size $k_1$); empty cosets $\mathcal{E}=V\setminus\mathcal{A}$ have $w=4$.
+
+\begin{theorem}[Exact Complexity Structure of 2D-Quotient Weight-23/24 Search]\label{thm:2d_complex}
+Assume $n \ge 6$, threshold $\tau\in\{-1,0\}$, and denote by $\RM_{15/16}^U$ and $\RM_{23/24}^U$ the $U$-invariant punctured weight-15/16 and weight-23/24 codewords in $\RM(n-4,n)^U$ ($\min\varnothing = +\infty$). In the word-RAM model:
+\begin{enumerate}
+    \item \textbf{Top-5 Empty-Coset Dominance}: For $k\ge 5$, let $c_1,\dots,c_5\in\mathcal{A}$ be the 5 minimum-weight active cosets. Every empty-coset RM24 move has cost $\ge \sum_{i=1}^5 w(c_i)+4$, and in expected $O(m+1)$ time we construct a single valid $C_{\mathrm{top5}}\in\RM_{15/16}^U\cup\RM_{23/24}^U$ with $\Delta m(C_{\mathrm{top5}})\le \sum_{i=1}^5 w(c_i)+4$ (a zero-XOR 4-subset of $\{c_1,\dots,c_5\}$, or $\{c_1,\dots,c_5, c_1\oplus\cdots\oplus c_5\}$). For $k\le 4$, all $\Delta m\le \tau\le 0$ empty-coset candidates are resolved or dominated in $O(1)$ time, eliminating $O(2^{5(n-2)})$ empty-coset enumeration.
+    \item \textbf{Conditional Lower Bound}: For $d = n-2 \ge 6\log_2 N$, linear-size deterministic reductions embed distinct 6-XOR ($m=3N$) into exact minimization over $\RM_{23/24}^U$ (and $\RM_{15/16}^U\cup\RM_{23/24}^U$), and distinct 5-XOR ($m=2N+3$) into deciding $\Delta m<0$ in pure $\RM_{23/24}^U$. Under Conjecture~1.4 of Dinur, Keller, and Klein~\cite{dinur2021fine}, neither problem admits an expected $O(m^{3-\varepsilon})$-time algorithm for any fixed $\varepsilon>0$.
+    \item \textbf{Output-Sensitive MITM (All-Active Search)}: By the Balanced-Split Minimax Bound (Lemma~\ref{lem:balanced}, Appendix~\ref{app:proofs}), any 6-tuple $S\subset\mathcal{A}$ with $w(S)\le\tau$ partitions into disjoint triples $A\sqcup B$ with $w(A)\le m_{\mathrm{half}}=\lfloor\tau/2\rfloor$ and $w(B)\le w_{\max}=\tau-m_{\mathrm{half}}+1$ ($(-1,1)$ for $\tau=-1$; $(0,2)$ for $\tau=0$). Storing Phase-1 triples ($w(A)\le m_{\mathrm{half}}$) in weight order inside online \emph{Monien Depth-3 Avoidance-Tree buckets}~\cite{monien1985how,fomin2016efficient} (Lemma~\ref{lem:avoid}: $\le 4$ visits/query, $\le 40$ nodes/bucket, deterministic $O(1)$) and probing all $w(B)\le w_{\max}$ solves exact all-active search for $\tau=-1$ in expected build time/space $O(m + 1 + k_{\le 0}^3 + k_- k_{\le 0} k_1)$ and expected total query time $O(m + 1 + k_{\le 0}^3 + k_- k_{\le 0} k_1 + k_{\le -3} k_1^2)$---matching $O(m^3)$ in the worst case and collapsing to expected $O(m+1)$ when $k_{\le -3}=0, k_{\le 0}=O(1)$ ($2{,}777\times\text{--}25{,}421\times$ pruning; $0.2\text{--}1.5\,\mu\mathrm{s}/U$; Appendix~\ref{app:experiments}). For $\tau=0$, runtime is expected $O(m+1+k_{\le 0}^3+k_{\le 0}^2 k_1+k_- k_1^2)$. Together with Part~(1), whenever $\min_{C'\in\RM_{23/24}^U}\Delta m(C')\le\tau$, the algorithm returns a valid $C\in\RM_{15/16}^U\cup\RM_{23/24}^U$ with $\Delta m(C)\le\min_{C'\in\RM_{23/24}^U}\Delta m(C')\le\tau$.
+\end{enumerate}
+\end{theorem}
+This architecture extends directly to Top-$(2r-1)$ dominance ($\forall r\ge 2$) and exact 4+4 Balanced-Split 2D-RM32 search with depth-4 avoidance trees (Proposition~\ref{prop:rm32}, Appendix~\ref{app:rm32}).
+
+\subsection{Local-Occupancy Cores for Global Grassmannian Search}\label{sec:grass_cores}
+Theorems~\ref{thm:3d_om}--\ref{thm:2d_complex} optimize over a \emph{fixed} subspace $K\in\Gr(d,n)$. Inverting strict cost decrease ($\Delta m\le -1$) into mandatory local occupancy thresholds over the augmented support $\widetilde{P}:=P\cup\{0\}$ ($|\widetilde{P}|=m+1$) yields complete, zero-sampling candidate generation over the entire Grassmannians $\Gr(3,n)$ and $\Gr(2,n)$:
+
+\begin{theorem}[Local-Occupancy Core Completeness and Difference-Degree Bounds]\label{thm:grassmannian}
+Let $\widetilde{P} = P\cup\{0\}\subset\F^n$ ($|P|=m$), $h_{\mathrm{eff}}(C) := |\widetilde{P}\cap C|$, and $f_d := |\{\{x,y\}\subset\widetilde{P} : x\oplus y = d\}|$ for $d\in\F^n\setminus\{0\}$.
+\begin{enumerate}
+    \item \textbf{Exact Global $\Gr(3,n)$ Parallelogram Cores \& Dual Extension}:
+    A 3D subspace $W\in\Gr(3,n)$ admits a strictly improving even-cardinality $W$-invariant move ($\Delta m\le -1$) \textbf{iff} it admits a strictly improving 4-cube ($h_{\mathrm{eff}}(C_1)+h_{\mathrm{eff}}(C_2)\ge 9$). Necessarily $h_{\mathrm{eff}}(C_1)\ge 5$; since every 5-subset of $\F^3$ contains a 4-point zero-sum parallelogram, every strictly improving $W\in\Gr(3,n)$ extends a canonical 2D core $U\in\mathcal{U}_4(\widetilde{P})$ generated from difference buckets with $f_\delta\ge 2$ ($|\mathcal{U}_4|\le\frac{1}{3}\sum_\delta\binom{f_\delta}{2}=O(m^3)$, avoiding $O(m^4)$). Inside $\F^n/U$ (stratified into $H_4,H_3,H_2,H_1$), testing only dual extensions $d_3\in (H_4\oplus H_{\ge 1})\cup(H_3\oplus H_{\ge 2})$ with merged top-1 occupancy $t_1\ge 6$, or $t_1=5$ with secondary occupancy $\ge 4$, is 100\% lossless over $\Gr(3,n)$. On any $\Gr(3,n)$ local minimum with $m\ge 9$, \emph{Unique-Core Rigidity} forces $|H_4(U)|=1$ for all $U\in\mathcal{U}_4(\widetilde{P})$.
+    \item \textbf{Exact Global $\Gr(2,n)$ Triple Cores \& Unified Difference-Degree Bound ($\forall r\ge 2$)}:
+    For any $U = \{0,d_1,d_2,d_3\}\in\Gr(2,n)$ with $n_4,n_3,n_2$ cosets of $h_{\mathrm{eff}}=4,3,2$, the exact identity $F(U):=f_{d_1}+f_{d_2}+f_{d_3}=6n_4+3n_3+n_2$ holds. Any $U$ admitting a strictly improving $2r$-coset move ($\Delta m\le -1$) satisfies $\sum_{i=1}^{2r} h_{\mathrm{eff}}(C_i)\ge 4r+1$, forcing
+    \begin{equation}\label{eq:diff_deg}
+        2n_4 + n_3 \ge 1 \qquad\text{and}\qquad F(U) = f_{d_1}+f_{d_2}+f_{d_3} \ge 2r + 2.
+    \end{equation}
+    Hence some coset has $h_{\mathrm{eff}}\ge 3$ (uniquely determining $U$). For RM23/24 ($r=3$), $F(U)\ge 8$ with $f_{d_1}\ge f_{d_2}\ge f_{d_3}\ge 1$ forces $f_{d_1}\ge 3$, $f_{d_1}=3\Rightarrow f_{d_2}\ge 3$, and $f_{d_1}\in\{4,5\}\Rightarrow f_{d_2}\ge 2$; enumerating only $E_{\ge 3}$ edges paired with sparse $N_{\ge 3}$/$N_{\ge 2}$ neighbors and filtering $F(U)\ge 8$ in $O(1)$ generates 100\% of strictly improving RM23/24 2D subspaces across $\Gr(2,n)$. Similarly, RM31/32 ($r=4$) requires $F(U)\ge 10$ ($f_{d_1}\ge 4$).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Dynamic Maintenance and Lean~4.36.0 Scope.}
+Since each 4-cube or RM24 move flips $|D|\le 24$ columns, the difference buckets and live lists $E_{\ge 2}, E_{\ge 3}$ of Theorem~\ref{thm:grassmannian} maintain dynamically in expected $O(|D|\cdot m)$ time per move instead of $O(m^2)$ full rebuild. Our \textbf{Lean~4.36.0} suite (\texttt{formal/QuotientRM/}, 6 modules, 40 axiom-audited theorems under standard axioms only) formally proves: (i) \emph{algebraic/combinatorial properties} (Theorems~\ref{thm:3d_om}--\ref{thm:2d_char} given Kasami--Tokura's $\dim H\ge 2$, Top-5/Top-$(2r-1)$ and small-$k$ dominance, Balanced-Split bounds, Grassmannian cores/difference-degree bounds, and M\"obius mod-8 completeness~\eqref{eq:mobius}); (ii) \emph{abstract algorithm correctness and finite-depth bounds} (online MITM completeness and Monien depth-3/4 avoidance-tree optimality and node/visit bounds); and (iii) \emph{deterministic 6-XOR/5-XOR gadget equivalence}. Word-RAM asymptotics and the probabilistic self-reduction from Conjecture~1.4 are proved analytically (Appendix~\ref{app:proofs}); Rust-to-model correspondence is audited via brute-force oracles (Appendix~\ref{app:experiments}) and circuit verification (Appendix~\ref{app:verif}) rather than formal refinement.
+
+% ====================================================================
+\section{Experimental Evaluation}\label{sec:exp}
+% ====================================================================
+All algorithms are implemented in standalone Rust (standard library only, \texttt{rustc -O -C target-cpu=native}) and run on a single 16-thread CPU under the zero-ancilla model. Every exact fixed-subspace and full-Grassmannian solver matched brute-force exhaustive oracles (Appendix~\ref{app:experiments}), and all 43 exported OpenQASM~2.0 circuits passed our five-tier verification pipeline including exact $\Z/8\Z$ M\"obius completeness and independent Qiskit/PyZX audits (Appendix~\ref{app:verif}).
+
+\paragraph{Optimizer, Certifier, and Stopping Criterion.}
+Our theoretical primitives play two distinct roles. Inside the multi-threaded optimizer (\texttt{src/relay\_u128.rs}, \S\ref{sec:frontier}--\ref{sec:protocols}), 12 workers sharing an elite pool combine \emph{randomized exploration} (data-driven 3D/2D sampling, neutral 1D-TODD walks, uphill 3D/2D-RM24 moves, and ruin-and-recreate perturbations) with \emph{exact fixed-subspace evaluation} (Theorems~\ref{thm:3d_om}--\ref{thm:2d_complex}) and dirty-pair 1D-TODD descent. Unless noted as a fixed wall-clock cap, runs terminate under a \emph{global stagnation patience} rule---halting once $60\,\mathrm{s}$ elapse across all 12 threads with no new best $T$-count (subject to a $600\,\mathrm{s}$ hard cap)---so actual wall-clock runtime exceeds $60\,\mathrm{s}$ whenever improvements occur; we report observed runtimes alongside all patience-stopped runs. Separately, Theorem~\ref{thm:grassmannian} provides \emph{deterministic global certification} (\S\ref{sec:diag}) and drives an incremental $O(|D|\cdot m)$ exact-harvest ablation (\texttt{src/relay\_incr.rs}).
+
+\subsection{Frontier Benchmark Post-Optimization and RM24 Ablation}\label{sec:frontier}
+To test whether Coset-Quotient projection escapes local minima published by recent specialized zero-ancilla compilers, we imported the published parity matrices from three frontier repositories---DeepMind \texttt{AlphaTensor-Quantum} (\texttt{no\_gadgets}~\cite{ruiz2025quantum}), Wang's \texttt{tcount-rm-lns} (11 improved ATQ decompositions~\cite{wang2026tcount}), and \texttt{GigaEvo-VarTODD} (18 LLM-evolved outputs up to $\mathrm{GF}(2^{16})$~\cite{vartodd2026})---and ran \texttt{src/relay\_u128.rs} directly from those converged matrices under exact \texttt{FullSignature} invariance.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_frontier_sota_relay.pdf}
+\caption{(a) All 14 verified improvements below published upstream matrices of~\cite{ruiz2025quantum,wang2026tcount,vartodd2026} ($\mathbf{-44}$ $T$-gates total; 14/14 hitting exact optimal fixed-parity-set $T$-depth $\lceil T/n\rceil$, saving a full parallel $T$-layer on $\mathrm{GF}(2^9)$ and $\mathrm{GF}(2^{16})$). (b) Controlled paired ablation (\texttt{--no-rm24} vs.\ \texttt{rm24=true}, identical binary, 12 threads, 60\,s stagnation patience / 600\,s hard cap) on 10 upstream SOTA starting circuits: actual runtimes are $60.0\text{--}87.3\,\mathrm{s}$ (total $659.9\,\mathrm{s}$) without RM24 and $60.0\text{--}94.5\,\mathrm{s}$ (total $665.5\,\mathrm{s}$) with RM24; both arms escape 10/10 upstream local minima ($-24$ $T$-gates without RM24), while exact 2D-RM24 adds a strict $-2$ gain on \texttt{wang\_gf\_2pow10} ($187\to 185$ in $66.9\,\mathrm{s}$, last drop at $6.9\,\mathrm{s}$, vs.\ $68.7\,\mathrm{s}$ without RM24).}
+\label{fig:frontier}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\caption{All 14 verified improvements initialized directly from published upstream matrices of~\cite{ruiz2025quantum,wang2026tcount,vartodd2026}, with exact optimal no-ancilla parallel $T$-depth layering for each fixed parity set under Edmonds binary-matroid partitioning~\cite{amy2014polynomial} and synthesized OpenQASM~2.0 gate counts. Entries marked $\star$ eliminate a full parallel $T$-layer relative to the upstream lower bound.}
+\label{tab:frontier}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrcrr@{}}
+\toprule
+Circuit (Upstream Source) & $n$ & Upstream SOTA & New $T$ & $\Delta T$ & Exact $T$-Depth ($\lceil T/n\rceil$) & CNOT & Diag.\ Cliff. & Verification \\
+\midrule
+\texttt{wang\_gf\_2pow10\_mult\_comp1} & 30 & ATQ 196 / Wang 194 & \textbf{185} & $\mathbf{-9}$ & \textbf{7} ($=$ LB) & 1,250 & 216 & 4,526 M\"obius + 100k \\
+\texttt{wang\_hamming\_15\_high\_block8} & 58 & ATQ 100 / Wang 97  & \textbf{95}  & $\mathbf{-2}$ & \textbf{2} ($=$ LB) & 1,486 & 588 & 32,568 M\"obius + 100k \\
+\texttt{wang\_qcla\_mod\_7\_block2} & 59 & ATQ 104 / Wang 102 & \textbf{100} & $\mathbf{-2}$ & \textbf{2} ($=$ LB) & 1,713 & 583 & 34,280 M\"obius + 100k \\
+\texttt{atq\_gf\_2pow7\_mult\_comp1} & 21 & ATQ 104            & \textbf{101} & $\mathbf{-3}$ & \textbf{5} ($=$ LB) & 458   & 104 & 1,562 M\"obius + 100k \\
+\midrule
+\texttt{giga\_gf25} (Vandaele) & 15 & GigaEvo 49  & \textbf{47}  & $\mathbf{-2}$ & \textbf{4} ($=$ LB) & 202   & 53  & 576 M\"obius + SV $2^{15}$ \\
+\texttt{giga\_gf26} (Vandaele) & 18 & GigaEvo 79  & \textbf{77}  & $\mathbf{-2}$ & \textbf{5} ($=$ LB) & 351   & 84  & 988 M\"obius + SV $2^{18}$ \\
+\texttt{giga\_gf29} (Vandaele) & 27 & GigaEvo 165 & \textbf{159} & $\mathbf{-6}$ & $\mathbf{6^\star}$ ($7\to 6$) & 1,078 & 178 & 3,304 M\"obius + 100k \\
+\texttt{giga\_gf210} (Vandaele) & 30 & GigaEvo 187 & \textbf{183} & $\mathbf{-4}$ & \textbf{7} ($=$ LB) & 1,309 & 243 & 4,526 M\"obius + 100k \\
+\texttt{giga\_gf210\_khor} (PolyTof) & 30 & GigaEvo 157 & \textbf{155} & $\mathbf{-2}$ & \textbf{6} ($=$ LB) & 1,451 & 236 & 4,526 M\"obius + 100k \\
+\texttt{giga\_gf211} & 33 & GigaEvo 215 & \textbf{213} & $\mathbf{-2}$ & \textbf{7} ($=$ LB) & 1,308 & 277 & 6,018 M\"obius + 100k \\
+\texttt{giga\_gf212} & 36 & GigaEvo 243 & \textbf{241} & $\mathbf{-2}$ & \textbf{7} ($=$ LB) & 1,735 & 346 & 7,807 M\"obius + 100k \\
+\texttt{giga\_gf214} & 42 & GigaEvo 319 & \textbf{315} & $\mathbf{-4}$ & \textbf{8} ($=$ LB) & 2,820 & 452 & 12,384 M\"obius + 100k \\
+\texttt{giga\_gf215} & 45 & GigaEvo 363 & \textbf{361} & $\mathbf{-2}$ & \textbf{9} ($=$ LB) & 2,975 & 438 & 15,226 M\"obius + 100k \\
+\texttt{giga\_gf216} & 48 & GigaEvo 385 & \textbf{383} & $\mathbf{-2}$ & $\mathbf{8^\star}$ ($9\to 8$) & 3,878 & 466 & 18,473 M\"obius + 100k \\
+\midrule
+\textbf{Total (14 Circuits)} & --- & \textbf{2,566} & \textbf{2,522} & $\mathbf{-44}$ & \textbf{14/14 Optimal} & --- & --- & \textbf{14/14 Verified} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Figure~\ref{fig:frontier} and Table~\ref{tab:frontier} summarize all \textbf{14 verified improvements} ($\mathbf{-44}$ $T$-gates total, $2{,}566\to 2{,}522$):
+3/11 on Wang's \texttt{tcount-rm-lns} (including \texttt{gf\_2pow10}: $194\to\mathbf{185}$, \texttt{hamming\_15\_high\_b8}: $97\to\mathbf{95}$, and \texttt{qcla\_mod\_7\_b2}: $102\to\mathbf{100}$, breached directly by exact \texttt{2D-RM24} at $4.8\,\mathrm{s}$);
+1 on DeepMind \texttt{AlphaTensor-Quantum} (\texttt{gf\_2pow7}: $104\to\mathbf{101}$, via \texttt{2D-RM24});
+and 10/18 (10/11 of $\mathrm{GF}(2^5)\text{--}\mathrm{GF}(2^{16})$) on \texttt{GigaEvo-VarTODD}, including the largest multipliers \texttt{gf2\^{}10\_khor} ($157\to\mathbf{155}$) and \texttt{gf2\^{}16} ($385\to\mathbf{383}$, crossing $8\times 48=384$ to eliminate an entire parallel $T$-layer). All 14 circuits attain the exact optimal no-ancilla $T$-depth layering $\lceil T/n\rceil$ for their fixed parity sets under Edmonds binary-matroid partitioning~\cite{amy2014polynomial}. In a controlled paired ablation toggling \texttt{--no-rm24} on 10 upstream SOTA seeds under the 60\,s stagnation-patience rule (Fig.~\ref{fig:frontier}(b); actual wall-clock $60.0\text{--}87.3\,\mathrm{s}$ without RM24 vs.\ $60.0\text{--}94.5\,\mathrm{s}$ with RM24), expected-$O(m+1)$ 3D projection + ruin-and-recreate drives $-24$ $T$-gates ($1{,}695\to 1{,}671$), while exact 2D-RM24 adds a strict $-2$ gain on \texttt{wang\_gf\_2pow10} ($187\to 185$, last drop at $6.9\,\mathrm{s}$, total $66.9\,\mathrm{s}$ vs.\ $68.7\,\mathrm{s}$) and directly supplies the winning barrier escapes on \texttt{giga\_gf212}, \texttt{giga\_gf214}, and \texttt{atq\_gf\_2pow7}.
+
+\subsection{Stand-Alone and Direct-Stacking Benchmarks}\label{sec:protocols}
+To evaluate both stand-alone compilation and direct post-optimization under a single uniform execution (12 threads, 60\,s stagnation patience / 600\,s hard cap), we ran \texttt{src/relay\_u128.rs} on the official Vandaele and Khoruzhii \texttt{PolyTof} benchmark suites~\cite{vartodd2026,khoruzhii2025polytof} under two protocols (Fig.~\ref{fig:protocols}; full 15-row breakdown in Appendix~\ref{app:experiments}, Table~\ref{tab:unified}):
+(i) \textbf{Protocol~A} (from raw matrices) reduces the 14 arithmetic circuits from $2{,}311\to\mathbf{1{,}494}$, cutting Vandaele $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ to $\mathbf{779}$ ($-18.43\%$ vs.\ published \texttt{VarTODD} CSV $955$ and $-14.30\%$ vs.\ 16-seed official \texttt{VarTODD} $909$), \texttt{PolyTof} to $\mathbf{715}$, and 61-qubit \texttt{adder\_8} to $\mathbf{117}$ (last drop at $3.4\,\mathrm{s}$);
+(ii) \textbf{Protocol~B} (single-seed direct stacking on unmodified 16-seed official \texttt{VarTODD} C++ outputs; actual runtimes $60.0\text{--}105.7\,\mathrm{s}$, total $939.4\,\mathrm{s}$) reduces \textbf{13/14} arithmetic circuits by $\mathbf{-114}$ $T$-gates ($1{,}636\to\mathbf{1{,}522}$: Vandaele $909\to\mathbf{823}$, \texttt{PolyTof} $727\to\mathbf{699}$). Under matched fixed wall-clock budgets in our four-way policy duel (Appendix~\ref{app:experiments}, Table~\ref{tab:duel} and Fig.~\ref{fig:duel}), 3D quotient projection achieves $3.6\times\text{--}91.9\times$ higher accepted-move ratios than anchored 4-cube sampling.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_unified_protocols.pdf}
+\caption{Unified single-run evaluation (12 threads, 60\,s stagnation patience / 600\,s hard cap): (a) Vandaele $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$---Protocol~A from raw matrices reaches $779$ ($-18.43\%$ vs.\ published \texttt{VarTODD} CSV $955$), while single-seed Protocol~B cuts 7/7 official 16-seed \texttt{VarTODD} outputs ($909\to 823$, $-86$ $T$-gates); (b) Khoruzhii \texttt{PolyTof} suite---Protocol~A reaches $715$ from scratch, while Protocol~B cuts 6/7 official \texttt{VarTODD} outputs ($727\to 699$, $-28$ $T$-gates; Protocol~B actual runtimes $60.0\text{--}105.7\,\mathrm{s}$).}
+\label{fig:protocols}
+\end{figure}
+
+\subsection{Global Grassmannian Certification and Bottleneck Diagnosis}\label{sec:diag}
+Running our deterministic global Grassmannian certifiers (Theorem~\ref{thm:grassmannian}) across all 14 improved frontier circuits plus three large unbroken upstream matrices (\texttt{giga\_gf213} $T=293$, \texttt{giga\_qcla\_mod7} $n=84, T=153$, and \texttt{giga\_gf232} $n=96, T=1{,}177$) proves all \textbf{17/17} to be exact local minima simultaneously over all $\Theta(2^{3n-9})$ 3D subspaces and all $\Theta(2^{2n-4})$ 2D RM23/24 subspaces in \textbf{$0.1\text{--}19.0\,\mathrm{ms}$} for $n\le 84$, and in \textbf{$305.9\,\mathrm{ms}$} ($\Gr(3,96)$) and \textbf{$210.8\,\mathrm{ms}$} ($\Gr(2,96)$ RM23/24) on 96-qubit \texttt{giga\_gf232}---where $F(U)\ge 8$ collapses $\binom{1178}{3}=271{,}755{,}176$ triple cores to just \textbf{241} unique 2D subspaces (\textbf{$1.13\times 10^6\times$} lossless pruning; Fig.~\ref{fig:grassmannian}(a), full Table~\ref{tab:grassmannian} in Appendix~\ref{app:experiments}). Auditing official 16-seed \texttt{VarTODD} outputs immediately exposes all \textbf{30} hidden $\Gr(3,15)$ drops on \texttt{vandaele\_gf25} ($0.5\,\mathrm{ms}$) and all \textbf{15} on \texttt{polytof\_gf210} ($3.6\,\mathrm{ms}$).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig4_grassmannian_and_spectrum.pdf}
+\caption{(a) Exact Global $\Gr(2,n)$ RM23/24 lossless pruning via Theorem~\ref{thm:grassmannian}(2) ($F(U)\ge 8$ over $\widetilde{P}$): naive $\binom{m+1}{3}$ triple cores collapse by $543\times\text{--}1.13\times 10^6\times$, certifying 96-qubit $\mathrm{GF}(2^{32})$ across all $\sim 2^{188}$ 2D subspaces in $210.8\,\mathrm{ms}$. (b) Exhaustive 1-hop and 2-hop 1D-TODD nullspace spectral audit ($362{,}253$ shifts across 16 circuits, 0 strict 1D drops): neutral 1D-TODD shift density $|N_1|/|Z|$ decays from $4.82\%$ ($\mathrm{GF}(2^5)$) to $0.55\%$ ($\mathrm{GF}(2^{16})$) and $0.19\%\text{--}0.21\%$ ($n=58\text{--}59$), certifying 12/16 as exact 2-hop 1D-TODD local minima.}
+\label{fig:grassmannian}
+\end{figure}
+
+Two complementary diagnostics pinpoint where the optimization barrier actually lies (details in Appendices~\ref{app:rm32}--\ref{app:experiments}):
+(i) \emph{1D/2-hop spectrum \& weight-32 phase boundary}: exhaustive auditing of all $362{,}253$ distinct 1D shifts across 16 converged circuits certifies 16/16 as exact 1-hop (and 12/16 as exact 2-hop) 1D-TODD local minima (Fig.~\ref{fig:grassmannian}(b)), while probing $264.5\mathrm{M}$ exact 2D-RM32 planes finds \textbf{zero} strict weight-31/32 moves across all 16/16 circuits;
+(ii) \emph{Incremental $O(|D|\cdot m)$ exact-harvest ablation}: maintaining live $E_{\ge 2}, E_{\ge 3}$ buckets incrementally cuts 16-point flip updates to $0.06\text{--}0.25\,\mathrm{ms}$ ($1.30\,\mathrm{ms}$ at $n=96$) and combined exact $\Gr(3,n)+\Gr(2,n)\text{-RM24}$ certification to $0.34\text{--}2.25\,\mathrm{ms}$ ($44.4\,\mathrm{ms}$ at $n=96$). Embedding this in a closed-loop Exact-Harvest State Machine ($3.8\text{k}\text{--}18.7\text{k}$ full Grassmannian certifications per 30\,s run across 12 paired runs on 6 active circuits) matches baseline total $T$-count ($950.0$ vs.\ $952.0$ two-seed mean) and yields $+0$ on the three unbroken upstream benchmarks. These results suggest that, under the tested search neighborhoods and computational budgets, missed strict drops are unlikely to be the primary bottleneck; further gains appear to depend more strongly on $\Delta m\ge 0$ plateau traversal and perturbation diversity.
+
+% ====================================================================
+\section{Limitations and Conclusion}\label{sec:conclusion}
+% ====================================================================
+\paragraph{Scope and Limitations.}
+Four boundaries delimit this framework:
+(i) \emph{Strict vs.\ neutral completeness}: Theorem~\ref{thm:grassmannian}'s millisecond Grassmannian completeness covers strictly improving ($\Delta m\le -1$) moves; neutral 3D moves ($\Delta m=0$) admit rank-3 affine-basis cores in addition to parallelograms, and our incremental exact-harvest ablation suggests that, under the tested neighborhoods and budgets, escaping converged local minima depends primarily on heuristic neutral walks and ruin-and-recreate across $\Delta m\ge 0$ barriers;
+(ii) \emph{Worst-case dense inputs}: artificially dense affine-structured inputs with $f_\delta=\Theta(m)$ can expand $|\mathcal{U}_4|$ toward $O(m^3)$;
+(iii) \emph{Zero-ancilla phase-polynomial model}: internal Hadamard gates require prior circuit partitioning, and ancilla-assisted gadgets~\cite{gidney2018halving,ruiz2025quantum} or continuous-angle $R_z(\theta)$ rotations lie outside $\RM^*(n-4,n)$;
+(iv) \emph{CNOT/Clifford trade-off}: minimizing $T$-count and $T$-depth can increase GraySynth CNOT and diagonal Clifford counts, favorable for fault-tolerant magic-state architectures rather than noisy two-qubit-limited NISQ hardware.
+
+\paragraph{Conclusion.}
+We unified zero-ancilla phase-polynomial $T$-count optimization into an exact Coset-Quotient Reed--Muller hierarchy across fixed subspaces (expected-$O(m+1)$ 3D projection, fine-grained complexity characterization of thresholded 2D weight-23/24 search via Top-5 dominance, conditional $k$-XOR lower bounds, Balanced-Split MITM, and Monien Avoidance-Tree buckets, plus Top-$(2r-1)$ and 2D-RM32 extensions) and across entire Grassmannians (parallelogram-core completeness for $\Gr(3,n)$ and unified triple-core difference-degree bounds $F(U)\ge 2r+2$ for $\Gr(2,n)$), with \textbf{40 algebraic, combinatorial, gadget-reduction, and abstract data-structure theorems} formally verified in Lean~4.36.0. Unified single-run protocols and direct post-optimization of published frontier matrices achieve 14 verified improvements ($-44$ $T$-gates, 14/14 hitting optimal fixed-parity-set $T$-depth $\lceil T/n\rceil$), while our exact Grassmannian certifiers verify multi-neighborhood local minimality up to $n=96$ ($\mathrm{GF}(2^{32})$) in milliseconds ($44.4\,\mathrm{ms}$ under incremental $O(|D|\cdot m)$ maintenance) and suggest that, under the tested neighborhoods and budgets, $\Delta m\ge 0$ plateau traversal is a primary practical obstacle.
+
+\begin{tcolorbox}[
+  enhanced,
+  breakable,
+  colback=abstracttint,
+  colframe=rulegray,
+  borderline west={2.2pt}{0pt}{muted},
+  boxrule=0.4pt,
+  arc=1.5pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=10pt, after skip=6pt
+]
+{\sffamily\bfseries\footnotesize\color{accent}AI ASSISTANCE AND ACCOUNTABILITY STATEMENT}\par\vspace{0.25em}
+\small
+This work was conducted as a human-directed, AI-assisted research project. The author initiated and steered the research workflow, curated literature and competing benchmarks, orchestrated multi-round AI-assisted mathematical, formal-proof, and code-execution audits, and assumes responsibility for the integrity and release of this report and accompanying repository. AI systems (large language models and coding assistants) contributed substantially to the algorithmic ideas, mathematical derivations and Lean~4 formalizations, native Rust and Python implementations, experiment execution, and manuscript preparation. Forty algebraic, combinatorial, reduction-gadget, and abstract tree theorems are machine-checked in Lean~4.36.0 (see \S\ref{sec:grass_cores} for formalization boundaries), exact Grassmannian implementations match full brute-force $\Gr(3,n)$ and $\Gr(2,n)$ oracles, and all 43 exported OpenQASM~2.0 circuits are independently verified with IBM Qiskit~2.6.3 and Oxford PyZX~0.10.9.
+\end{tcolorbox}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+{\small\let\sectionbreak\relax
+\bibliographystyle{plain}
+\bibliography{references}}
+
+% ====================================================================
+\clearpage
+\appendix
+\noindent\textcolor{accent}{\rule{\linewidth}{1.6pt}}\par
+\vspace{0.3em}
+{\raggedright\noindent\sffamily\bfseries\Large\color{accentdark}Supplementary Material and Appendices\par}
+\vspace{0.2em}
+\noindent\textcolor{rulegray}{\rule{\linewidth}{0.5pt}}\par
+\vspace{0.15em}
+% ====================================================================
+
+{\let\sectionbreak\relax
+\section{Proofs of Main Results}\label{app:proofs}}
+
+\subsection{Proof of Theorem~\ref{thm:3d_om}}
+\begin{proof}[Proof of Theorem~\ref{thm:3d_om}]
+Choose coordinates $(x_1,\dots,x_{n-3}, z_1, z_2, z_3)$ aligned with $(\F^n/W)\oplus W$. For sufficiency, any $f\in\RM(3,n)$ has $D_W f(s)$ of degree $\le 3-3 = 0$ (constant on $\F^n/W$), so $\sum_{x\in\pi_W^{-1}(S)} f(x) = |S|\cdot D_W f \equiv 0 \pmod 2$ whenever $|S|\equiv 0\pmod 2$. For necessity, the cubic monomial $f^*(x,z) = z_1 z_2 z_3 \in \RM(3,n)$ sums to $1$ on every coset $c+W$, so $\sum_{x\in\pi_W^{-1}(S)} f^*(x) = |S|\bmod 2$, forcing $|S|\equiv 0\pmod 2$. Because cosets are disjoint, $\Delta m(\pi_W^{-1}(S)) = \sum_{c\in S}\mathrm{cost}_W(c)$ is strictly separable: the optimal 4-cube selects the two minimum-cost cosets $(c_1,c_2)$, and the optimal even-cardinality $W$-invariant codeword $S^*$ takes all negative-cost cosets and, if their count is odd, either drops the least-negative or adds the smallest non-negative coset.
+
+Each $\pi_W(x)$ takes 3 branchless XORs; inserting $m$ keys into a table of capacity $2^{\lceil\log_2(2m+8)\rceil}$ with a \texttt{touched} slot list takes expected $O(m+1)$ time; scanning \texttt{touched} (plus empty $c=0$ with cost $7$, and empty standard cosets with cost $8$) finds the optimal costs for $(c_1, c_2)$ and $S^*$ in $O(k+1) \le O(m+1)$ time. Whenever the optimal solution requires one or two empty coset representatives in $\F^n/W$, enumerating at most $m+2$ distinct elements of $\F^n/W$ (or until $\F^n/W$ is exhausted) and probing the occupancy table materializes them in expected $O(m+1)$ time. Generation-tag clearing makes table reset $O(1)$ across subspaces.
 \end{proof}
 
-Fix $U\in\Gr(2,n)$ and define exact coset weights $w(0) = 3 - 2h_U(0) \in \{-3,-1,1,3\}$ and $w(c) = 4 - 2h_U(c) \in \{-4,-2,0,2,4\}$ for $c\neq 0$. Let $\mathcal{A} = \{c\in V : w(c) < 4\} = \{c : h_U(c)\ge 1\}\cup\{0\}$ be the $k = |\mathcal{A}| \le m+1$ active cosets, stratified into $\mathcal{C}_{\le -3} = \{c: w(c)\le -3\}$ (size $k_{\le -3}$), $\mathcal{N} = \{c: w(c)<0\}$ (size $k_-$), $\mathcal{Z} = \{c: w(c)=0\}$ (size $k_0$, $k_{\le 0}=k_-+k_0$), and $\mathcal{P}_+ = \{c\in\mathcal{A}: w(c)>0\}$ (size $k_1$). Empty background cosets $\mathcal{E}=V\setminus\mathcal{A}$ all have $w(c)=4$.
+\subsection{Proof of Theorem~\ref{thm:2d_char}}
+\begin{proof}[Proof of Theorem~\ref{thm:2d_char}]
+(1) Choose coordinates $(x_1,\dots,x_{n-2}, z_1, z_2)$ aligned with $V\oplus U$. Any monomial $g(x)z_1^{a}z_2^{b}$ of total degree $\le 3$ vanishes mod~2 over each 4-point coset $s+U$ unless $a=b=1$, in which case $\deg(g)\le 1$ and $\sum_{s+U} g(x)z_1 z_2 = g(s)$. Summing over $s\in S$ vanishes for $g=1$ iff $|S|\equiv 0\pmod 2$, and for $g=x_j$ iff $\bigoplus_{s\in S} s_j = 0$.
+
+(2) Because the unpunctured support $S_C$ is a disjoint union of cosets of $H = H(C)$, $2^{\dim H} \mid |S_C| = 24$, forcing $\dim H \le 3$. If $\dim H = 3$, then $S_C$ would be the union of $24/8 = 3$ cosets of the 3D subspace $H$, violating the even-cardinality parity constraint $|S_C/H|\equiv 0\pmod 2$ of Theorem~\ref{thm:3d_om}. Hence $\dim H \le 2$. Conversely, by the Kasami--Tokura structure theorem~\cite{kasami1970weight}, every weight-24 codeword in $\RM(n-4,n)$ is affine-equivalent to $x_1\cdots x_{n-6}(y_1 y_2 + y_3 y_4)$, whose two free variables span a 2D invariant subspace, giving $\dim H \ge 2$ and thus $\dim H = 2$ uniquely. Note also that the unpunctured lift of any punctured weight-23/24 codeword is unique because every codeword in $\RM(n-4,n)$ has even total weight (orthogonality to $1\in\RM(3,n)$), uniquely fixing the punctured coordinate at $0$. Any 6-set $S\subset V$ with $\bigoplus_{s\in S} s = 0$ cannot contain a zero-sum 4-subset (else the remaining 2 elements would coincide) and lifts via $\pi_U^{-1}(S)$ to a valid weight-24 (punctured 23 if $0\in S$) codeword.
+\end{proof}
+
+\subsection{Supporting Lemmas and Proof of Theorem~\ref{thm:2d_complex}}
 
 \begin{lemma}[Balanced-Split Minimax Bound]\label{lem:balanced}
 For every 6-element active set $S\subset\mathcal{A}$ with total weight $\sum_{c\in S} w(c) \le \tau$:
@@ -291,103 +478,109 @@ Sort the six weights as $w_1\le w_2\le w_3\le w_4\le w_5\le w_6 \in \{-4,-3,-2,-
     \item If $i=3$ ($w_6-w_5\ge 5$): since $w_6\le 3$, $w_1\le\dots\le w_5\le -2$, so $S\le 5(-2)+3=-7$; as $\delta\le w_6-w_1\le 7$, we get $(S+\delta)/2 \le 0 \le 1$.
     \item If $i=2$ ($w_4-w_3\ge 5$): because $w_6\le 3$ and at most one weight is odd, $w_4\le 2$ (as $w_4=3$ would force three odd weights $w_4=w_5=w_6=3$). If $w_4\le 1$, then $w_3\le -4$ forces $w_1=w_2=w_3=-4$, while $w_4+w_5+w_6\le 5$ (either $1+2+2$ or $0+2+3$), so $S\le -7$ and $(S+\delta)/2 \le 0 \le 1$. If $w_4=2$, then $w_3\le -3$; at most one odd weight forces $w_1=w_2=-4$, $w_3\in\{-4,-3\}$, $w_5=2$, and $w_6\in\{2,3\}$. Taking $A=\{w_1,w_4,w_5\}$ and $B=\{w_2,w_3,w_6\}$ gives $w(A)=-4+2+2=0$ and $w(B)\le -4-3+3=-4$, so $\max(w(A),w(B))=0\le 1$.
 \end{itemize}
-In all cases, the larger triple obeys $\max(w(A),w(B))\le 1$ (for $\tau=-1$) or $\le 2$ (for $\tau=0$), and since $w(A)+w(B)=S\le\tau$, the smaller triple automatically satisfies $\min(w(A),w(B))\le\lfloor\tau/2\rfloor$.
+In all cases, the larger triple obeys $\max(w(A),w(B))\le 1$ (for $\tau=-1$) or $\le 2$ (for $\tau=0$), and since $w(A)+w(B)=S\le\tau$, the smaller triple satisfies $\min(w(A),w(B))\le\lfloor\tau/2\rfloor$.
 \end{proof}
 
 \begin{lemma}[Online Weight-Ordered Monien Avoidance-Tree Buckets]\label{lem:avoid}
 Specializing Monien's $(p,q)$-representative branching tree~\cite{monien1985how} (and weighted representative families~\cite{fomin2016efficient}) to $p=q=3$ under non-decreasing weight arrival: suppose triples $T\in\binom{\mathcal{A}}{3}$ sharing an XOR sum $s\in V$ are inserted into bucket $B_s$ in non-decreasing order of integer weight $w(T)\in\{-12,\dots,0\}$. Maintain a ternary tree of depth $\le 3$ where each node $u$ at depth $d\in\{0,1,2,3\}$ corresponds to an ancestor forbidden set $A_u$ ($|A_u|=d$) and stores the first (minimum-weight) arriving triple $\texttt{rep}(u)$ disjoint from $A_u$, with children indexed by the 3 elements of $\texttt{rep}(u)$:
 \begin{itemize}
-    \item \emph{Insert($u, T, d$)} (invariant $T\cap A_u=\emptyset$): if $u$ is empty, store $\texttt{rep}(u)\gets T$ and return; otherwise, if $d<3$, for each $x\in\texttt{rep}(u)\setminus T$ recursively call \emph{Insert} on child $u_x$ (whose forbidden set is $A_u\cup\{x\}$) at depth $d+1$.
+    \item \emph{Insert($u, T, d$)} (invariant $T\cap A_u=\emptyset$): if $u$ is empty, store $\texttt{rep}(u)\gets T$ and return; otherwise, if $d<3$, for each $x\in\texttt{rep}(u)\setminus T$ recursively call \emph{Insert} on child $u_x$ (forbidden set $A_u\cup\{x\}$) at depth $d+1$.
     \item \emph{Query($u, Q$)} ($|Q|=3$): if $u$ is empty, return $\varnothing$; if $\texttt{rep}(u)\cap Q=\emptyset$, return $\texttt{rep}(u)$; otherwise pick any $x\in\texttt{rep}(u)\cap Q$ and recurse to child $u_x$.
 \end{itemize}
 Then: (i) \emph{Query} returns $\arg\min_{R\in B_s, R\cap Q=\emptyset} w(R)$ (or $\varnothing$ if none exists) in at most 4 node visits (deterministic $O(1)$ worst-case time);
-(ii) \emph{Insert} visits at most $\sum_{d=0}^3 3^d = 40$ nodes and each bucket stores at most 40 nodes ($O(1)$ space), eliminating quadratic bucket-collision blowup.
+(ii) \emph{Insert} visits at most $\sum_{d=0}^3 3^d = 40$ nodes and each bucket stores at most 40 nodes ($O(1)$ space).
 \end{lemma}
 \begin{proof}
-By induction on depth $d\in\{0,1,2,3\}$, \emph{Insert} routes every triple $T$ with $T\cap A_u=\emptyset$ to node $u$: at the root ($A_{\mathrm{root}}=\emptyset$) this holds vacuously, and if $u$ already holds $\texttt{rep}(u)$, any triple disjoint from $A_u\cup\{x\}$ avoids $x$, so $x\in\texttt{rep}(u)\setminus T$ and $T$ recurses to $u_x$. Because arrivals are weight-ordered, the first triple reaching an empty node $u$ is globally minimum-weight in $\{T\in B_s : T\cap A_u=\emptyset\}$. On \emph{Query($u, Q$)}, maintain $A_u\subseteq Q$: if $\texttt{rep}(u)$ is disjoint from $Q$, then since $A_u\subseteq Q$, $\texttt{rep}(u)$ is optimal over all triples in $B_s$ disjoint from $Q$; otherwise any $x\in\texttt{rep}(u)\cap Q$ satisfies $x\notin A_u$, so recursing to $u_x$ preserves $A_u\cup\{x\}\subseteq Q$ and contains every candidate disjoint from $Q$ (an empty child therefore certifies no disjoint triple exists). At $d=3$, $|A_u|=3$ forces $A_u=Q$, so $\texttt{rep}(u)$ is necessarily disjoint from $Q$ if present. The depth bound $d\le 3$ immediately gives $\le 4$ query visits and at most $\sum_{d=0}^3 3^d = 40$ nodes per bucket.
+By induction on depth $d\in\{0,1,2,3\}$, \emph{Insert} routes every triple $T$ with $T\cap A_u=\emptyset$ to node $u$: at the root ($A_{\mathrm{root}}=\emptyset$) this holds vacuously, and if $u$ already holds $\texttt{rep}(u)$, any triple disjoint from $A_u\cup\{x\}$ avoids $x$, so $x\in\texttt{rep}(u)\setminus T$ and $T$ recurses to $u_x$. Because arrivals are weight-ordered, the first triple reaching an empty node $u$ is globally minimum-weight in $\{T\in B_s : T\cap A_u=\emptyset\}$. On \emph{Query($u, Q$)}, maintain $A_u\subseteq Q$: if $\texttt{rep}(u)$ is disjoint from $Q$, then since $A_u\subseteq Q$, $\texttt{rep}(u)$ is optimal over all triples in $B_s$ disjoint from $Q$; otherwise any $x\in\texttt{rep}(u)\cap Q$ satisfies $x\notin A_u$, so recursing to $u_x$ preserves $A_u\cup\{x\}\subseteq Q$ and retains every candidate disjoint from $Q$ (an empty child therefore certifies no disjoint triple exists). At $d=3$, $|A_u|=3$ forces $A_u=Q$, so $\texttt{rep}(u)$ is necessarily disjoint from $Q$ if present. The depth bound $d\le 3$ immediately gives $\le 4$ query visits and at most $\sum_{d=0}^3 3^d = 40$ nodes per bucket.
 \end{proof}
 
-\begin{theorem}[Exact Complexity Structure of 2D-Quotient Weight-23/24 Search]\label{thm:2d_complex}
-Assume $n \ge 6$. Given $P$ of size $m$, a 2D subspace $U\in\Gr(2,n)$, and threshold $\tau\in\{-1,0\}$, denote by $\RM_{15/16}^U$ and $\RM_{23/24}^U$ the sets of $U$-invariant punctured weight-15/16 and weight-23/24 codewords in $\RM(n-4,n)^U$, respectively (with convention $\min\varnothing = +\infty$). In the word-RAM model ($w=\Omega(\log(m+1)+n)$):
-\begin{enumerate}
-    \item \textbf{Exact Expected-$O(m+1)$ Dominance Reduction for Empty-Coset RM24 Candidates}:
-    \begin{itemize}
-        \item \emph{Main regime ($k = |\mathcal{A}| \ge 5$)}: Let $c_1,\dots,c_5$ be the 5 minimum-weight active cosets (found in expected $O(m+1)$ time via 8-bucket counting sort), and let $\Delta_{\mathrm{empty}}^* := \min\{\Delta m(C) : C\in\RM_{23/24}^U,\; |(C/U)\cap\mathcal{E}|\ge 1\}$ be the minimum cost over all weight-23/24 moves using at least one empty coset. Then $\Delta_{\mathrm{empty}}^* \ge \sum_{i=1}^5 w(c_i) + 4$, and in expected $O(m+1)$ time we produce a single valid codeword $C_{\mathrm{top5}} \in \RM_{15/16}^U \cup \RM_{23/24}^U$ satisfying $\Delta m(C_{\mathrm{top5}}) \le \sum_{i=1}^5 w(c_i) + 4 \le \Delta_{\mathrm{empty}}^*$:
-        (A) if some 4-subset of $\{c_1,\dots,c_5\}$ XORs to $0$, it defines a valid 4-cube $C_{\mathrm{top5}}\in\RM_{15/16}^U$ dominating all empty-coset RM24 moves;
-        (B) otherwise $e = c_1\oplus\cdots\oplus c_5 \notin \{c_1,\dots,c_5\}$, so $C_{\mathrm{top5}} = \pi_U^{-1}(\{c_1,\dots,c_5,e\}) \in \RM_{23/24}^U$ is either an optimal Case $(0,1)$ empty-coset move (if $e\in\mathcal{E}$) or a strictly cheaper all-active Case $(0,0)$ move (if $e\in\mathcal{A}$), dominating $\Delta_{\mathrm{empty}}^*$ in both subcases.
-        \item \emph{Small-support boundary ($k \le 4$)}: Because $0\in\mathcal{A}$ satisfies $w(0)\ge -3$, for $k\le 2$ neither $\RM_{15/16}^U$ ($\Delta m\ge -3-4+8=+1$) nor $\RM_{23/24}^U$ ($\Delta m\ge +9$) admits any move with $\Delta m\le 0$. For $k=3$, no RM24 move achieves $\Delta m\le 0$ (since $e_{\mathrm{tot}}\ge 3$ forces $\Delta m\ge (-3)+2(-4)+3(4)=+1$), whereas improving RM16 moves with one empty coset can exist (e.g., $S=\{0,a,b,a\oplus b\}$ with $w=(-3,-4,-4,+4)$ gives $\Delta m=-7$) and are checked directly. For $k\in\{3,4\}$, enumerating all $\binom{k}{3}\le 4$ active triples plus their 4th XOR completion (covering all 4-active and 3-active+1-empty RM16 moves) and, when $k=4$ and $t := c_1\oplus c_2\oplus c_3\oplus c_4\neq 0$, finding an all-empty pair $\{e_1,e_2\}\subset\mathcal{E}$ with $e_1\oplus e_2 = t$ (which always exists for $n\ge 6$ because $x\mapsto x\oplus t$ partitions $V$ into $2^{n-3}\ge 8 > 4$ disjoint pairs, at most 4 of which meet $\mathcal{A}$, so checking 5 disjoint pairs suffices deterministically in $O(1)$ time) resolves all $\Delta m\le 0$ moves in $O(1)$ time---including dominating both small-support neutral candidates (2-active+2-empty RM16 and 3-active+3-empty RM24, verified in the proof).
-    \end{itemize}
-    Thus, for $k\ge 5$, all $O(2^{5(n-2)})$ empty-coset RM24 candidates are unconditionally dominated by a single candidate in $\RM_{15/16}^U \cup \RM_{23/24}^U$ in expected $O(m+1)$ time; for $k\le 4$, all threshold-feasible ($\Delta m\le\tau\le 0$) empty-coset candidates are resolved or dominated in $O(1)$ time (positive-cost moves such as $+23$ at $m=0$ violate $\Delta m\le 0$ and need not be returned). Hence no empty-coset RM24 enumeration is ever required.
-    \item \textbf{Fine-Grained Conditional Lower Bound}: In the sparse dimension regime $d = n-2 \ge 6\log_2 N$, there exist exact linear-size deterministic forward reductions:
-    (a) from distinct 6-XOR on $N$ nonzero vectors in $\F^d$ to computing the exact global minimum over $\RM_{23/24}^U$---and identically over the joint space $\RM_{15/16}^U \cup \RM_{23/24}^U$---with $m=3N$; and
-    (b) from distinct 5-XOR on $N$ nonzero vectors in $\F^{d-1}$ to deciding existence of a strictly improving ($\Delta m < 0$) codeword in pure $\RM_{23/24}^U$ (not joint $\RM_{15/16}^U\cup\RM_{23/24}^U$, where 3-XOR triples can yield improving RM16 moves), with $m=2N+3$.
-    Under the randomized sparse average-case $k$-XOR search conjecture at critical dimension $q = k\log_2 N + O(1)$ (Dinur, Keller, and Klein~\cite[Conjecture~1.4]{dinur2021fine}), neither problem admits an expected $O(m^{3-\varepsilon})$-time algorithm for any fixed constant $\varepsilon > 0$ in the same word-RAM model.
-    \item \textbf{Exact Thresholded Output-Sensitive Algorithm (Case $(0,0)$)}: Let $m_{\mathrm{half}} := \lfloor\tau/2\rfloor$ and $w_{\max} := \tau - m_{\mathrm{half}} + 1$ (so $(m_{\mathrm{half}}, w_{\max}) = (-1, 1)$ for $\tau=-1$ and $(0, 2)$ for $\tau=0$). Insert all Phase-1 active triples $A$ with $w(A)\le m_{\mathrm{half}}$ in 13-bucket non-decreasing weight order into Monien Depth-3 Avoidance-Tree buckets (Lemma~\ref{lem:avoid}, deterministic $O(1)$ per-bucket operations), and probe \emph{all} active triples $B$ with $w(B)\le w_{\max}$ against bucket $B_{s(B)}$, updating the incumbent whenever the returned disjoint partner $A$ satisfies $w(A)+w(B)\le\tau$. Equivalently (as implemented in our Rust engine), perform online \emph{query-before-insert} on each Phase-1 triple $w(T)\le m_{\mathrm{half}}$ (so that for any disjoint same-XOR pair $(A,B)$ with $w(A)\le w(B)\le m_{\mathrm{half}}$, the later triple probes a bucket that already contains the earlier triple, or a disjoint representative no heavier than it) and stream only the remaining triples with $m_{\mathrm{half}} < w(B) \le w_{\max}$ in Phase~2 with zero insertion. For strictly improving search ($\tau=-1$), this solves exact all-active Case $(0,0)$ search in:
-    \begin{itemize}
-        \item \emph{Expected Build Time \& Space}: $O\!\left(m + 1 + k_{\le 0}^3 + k_- k_{\le 0} k_1\right)$ (zero quadratic dependence on singletons $k_1$);
-        \item \emph{Expected Total Query Time}: $O\!\left(m + 1 + k_{\le 0}^3 + k_- k_{\le 0} k_1 + k_{\le -3} k_1^2\right)$.
-    \end{itemize}
-    \emph{Worst-case tightness vs.\ parameterized regime}: Since $k_{\le 0}\le m/2$, $k_-\le\lfloor(m+1)/3\rfloor$ (accounting for the punctured zero-coset attaining $w(0)=-1$ at occupancy $2$), $k_{\le -3}\le \lfloor(m+1)/4\rfloor$, and $k_1\le m+1$, the worst-case expected runtime is $O(m^3)$---matching the conditional lower bound of Part~(2) (where $k_{\le -3}=0$ yet $k_{\le 0}=\Theta(m)$) up to sub-polynomial factors. When $k_{\le -3}=0$, the expected runtime reduces to $O(m + 1 + k_{\le 0}^3 + k_- k_{\le 0} k_1)$---strictly \textbf{linear in the singleton count $k_1$}---and collapses to expected $O(m+1)$ specifically in the sparse multi-occupancy regime $k_{\le -3}=0,\; k_{\le 0}=O(1)$ typical of converged 4-cube local minima. (For $\tau=0$, the identical algorithm runs in expected $O(m + 1 + k_{\le 0}^3 + k_{\le 0}^2 k_1 + k_- k_1^2)$, still eliminating $\binom{k_1}{3}$.)
+\begin{proof}[Proof of Theorem~\ref{thm:2d_complex}]
+(1) \emph{Top-5 dominance and small-support boundary}: For $k\ge 5$, the 5 minimum-weight active cosets $c_1,\dots,c_5$ are found in expected $O(m+1)$ time via 8-bucket counting sort. Any weight-23/24 move with $e_{\mathrm{tot}}\ge 1$ empty cosets has cost $\ge \sum_{i=1}^{6-e_{\mathrm{tot}}} w(c_i) + 4 e_{\mathrm{tot}} \ge \sum_{i=1}^5 w(c_i) + 4$ since $w(c_j)<4$. If some 4-subset $\{x_1,\dots,x_4\}\subset\{c_1,\dots,c_5\}$ XORs to $0$ with omitted $x_5$, its RM16 cost is $\sum_{i=1}^5 w(c_i) - w(x_5) \le \sum_{i=1}^5 w(c_i) + 4$ since $w(x_5)\ge -4$. Otherwise $e = \bigoplus_{i=1}^5 c_i \notin \{c_1,\dots,c_5\}$ forms a valid 6-coset zero-sum set with cost $\sum_{i=1}^5 w(c_i) + w(e) \le \sum_{i=1}^5 w(c_i) + 4$ (equality if $e\in\mathcal{E}$, strict inequality if $e\in\mathcal{A}$).
 
-    \emph{Exact thresholded return guarantee}: Combining Parts~(1) and~(3) for threshold $\tau\in\{-1,0\}$:
-    (i) if $\min_{C'\in\RM_{23/24}^U}\Delta m(C') \le \tau$, the algorithm is guaranteed to return a valid codeword $C\in\RM_{15/16}^U\cup\RM_{23/24}^U$ satisfying $\Delta m(C) \le \min_{C'\in\RM_{23/24}^U}\Delta m(C') \le \tau$;
-    (ii) otherwise (every $C'\in\RM_{23/24}^U$ has $\Delta m(C') > \tau$), the algorithm either reports that no $\le\tau$ RM24 move exists, or returns a valid RM16 move with $\Delta m\le\tau$ discovered in Part~(1). (Finding the unrestricted minimum over all of $\RM_{15/16}^U\cup\RM_{23/24}^U$ would additionally compare against all other RM16 moves.)
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-(1) For $k\ge 5$, any weight-23/24 move with $e_{\mathrm{tot}}\ge 1$ empty cosets has cost $\ge \sum_{i=1}^{6-e_{\mathrm{tot}}} w(c_i) + 4 e_{\mathrm{tot}} \ge \sum_{i=1}^5 w(c_i) + 4$ since $w(c_j)<4$. In Case~A, if $\{x_1,\dots,x_4\}\subset\{c_1,\dots,c_5\}$ XORs to $0$ with omitted $x_5$, its RM16 cost is $\sum_{i=1}^5 w(c_i) - w(x_5) \le \sum_{i=1}^5 w(c_i) + 4$ since $w(x_5)\ge -4$. In Case~B, $e = \bigoplus_{i=1}^5 c_i \notin \{c_1,\dots,c_5\}$ forms a valid 6-coset zero-sum set with cost $\sum_{i=1}^5 w(c_i) + w(e) \le \sum_{i=1}^5 w(c_i) + 4$ (equality if $e\in\mathcal{E}$, strict inequality if $e\in\mathcal{A}$). For $k\le 4$, the empty-pair existence follows from $2^{n-3}\ge 8 > 4$ pairs for $n\ge 6$, and the two small-support neutral ($\Delta m=0$) empty-coset candidates are strictly dominated:
-(i) a 2-active+2-empty RM16 move achieves $\Delta m\le 0$ only if two nonzero active cosets $a,b$ satisfy $w(a)=w(b)=-4$ (cost $0$), in which case the enumerated triple $\{0,a,b\}$ completes to a valid RM16 move $\{0,a,b,a\oplus b\}$ of cost $\le 3-4-4+4=-1<0$;
-(ii) a 3-active+3-empty RM24 move achieves $\Delta m\le 0$ only if three nonzero active cosets $a,b,c$ all satisfy $w=-4$ (cost $0$), forcing $k=4$ (since $0\in\mathcal{A}$); if $t=a\oplus b\oplus c\neq 0$, the Case $(0,2)$ empty-pair completion has cost $\le 3-12+8=-1<0$ (and $\{a,b,c,t\}$ has RM16 cost $\le -8$), while if $a\oplus b\oplus c=0$, $\{0,a,b,c\}$ itself is an RM16 move of cost $\le 3-12=-9<0$.
+For $k\le 4$: because $0\in\mathcal{A}$ satisfies $w(0)\ge -3$, when $k\le 2$ neither $\RM_{15/16}^U$ ($\Delta m\ge -3-4+8=+1$) nor $\RM_{23/24}^U$ ($\Delta m\ge +9$) admits any move with $\Delta m\le 0$. For $k=3$, no RM24 move achieves $\Delta m\le 0$ ($e_{\mathrm{tot}}\ge 3\Rightarrow\Delta m\ge (-3)+2(-4)+3(4)=+1$), whereas improving RM16 moves with one empty coset (e.g., $S=\{0,a,b,a\oplus b\}$ with $w=(-3,-4,-4,+4)$, $\Delta m=-7$) are captured by enumerating all $\binom{k}{3}\le 4$ active triples plus their 4th XOR completion. For $k=4$ with $t:=c_1\oplus c_2\oplus c_3\oplus c_4\neq 0$, the map $x\mapsto x\oplus t$ partitions $V$ into $2^{n-3}\ge 8 > 4$ disjoint pairs (for $n\ge 6$), at most 4 of which meet $\mathcal{A}$, so checking 5 disjoint pairs finds an all-empty pair $\{e_1,e_2\}\subset\mathcal{E}$ with $e_1\oplus e_2=t$ in $O(1)$ time. Finally, the two small-support neutral ($\Delta m=0$) empty-coset candidates are strictly dominated:
+(i) a 2-active+2-empty RM16 move reaches $\Delta m\le 0$ only if two nonzero active cosets $a,b$ have $w(a)=w(b)=-4$, in which case $\{0,a,b,a\oplus b\}$ has cost $\le 3-4-4+4=-1<0$;
+(ii) a 3-active+3-empty RM24 move reaches $\Delta m\le 0$ only if three nonzero active cosets $a,b,c$ all have $w=-4$, forcing $k=4$; if $t=a\oplus b\oplus c\neq 0$, the empty-pair completion has cost $\le 3-12+8=-1<0$, while if $a\oplus b\oplus c=0$, $\{0,a,b,c\}$ is an RM16 move of cost $\le 3-12=-9<0$.
 
-(2) \emph{Forward reduction from distinct 6-XOR}: Given $N$ distinct vectors $v_1,\dots,v_N\in\F^d\setminus\{0\}$, embed $\F^d$ in the first $d$ coordinates of $\F^{d+2}$, set $U=\langle e_{d+1}, e_{d+2}\rangle$ ($V\cong\F^d$), and define $P = \bigcup_{i=1}^N \{v_i, v_i\oplus e_{d+1}, v_i\oplus e_{d+2}\}$. Then: (i) size is exact linear $m=3N$ and all vectors are distinct and nonzero; (ii) every coset occupancy is valid: $h(v_i)=3$ ($w(v_i)=-2$), $h(0)=0$ ($w(0)=+3$), and $h(c)=0$ ($w(c)=+4$) elsewhere; (iii) by Theorem~\ref{thm:2d_char}, a 6-coset codeword $S\subset V$ uses 6 distinct cosets with $\bigoplus_{s\in S} s = 0$, achieving $\Delta m = 6(-2) = -12$ if and only if $S\subseteq\{v_1,\dots,v_N\}$ (a valid distinct 6-XOR); (iv) no spurious solution can arise from empty cosets, the zero-coset, or 4-cubes, because any 6-set touching $V\setminus\{v_1,\dots,v_N\}$ has $\Delta m \ge 5(-2) + 3 = -7 > -12$, and any 4-cube has $\Delta m \ge 4(-2) = -8 > -12$.
-\emph{Forward reduction from distinct 5-XOR}: Given $N$ distinct nonzero vectors $u_1,\dots,u_N\in\F^{d-1}\setminus\{0\}$, append a parity bit to form $t = (0,1)\in\F^d$ and $v_i = (u_i, 1)\in\F^d\setminus\{0,t\}$ (distinct and disjoint from $\{0,t\}$ since $u_i\neq 0$). For any 5 distinct indices, $\bigoplus_{r=1}^5 v_{i_r} = (\bigoplus_{r=1}^5 u_{i_r}, 1) = t \iff \bigoplus_{r=1}^5 u_{i_r} = 0$. Now place 3 points in $t+U$ ($w(t)=-2$) and 2 points in each $v_i+U$ ($w(v_i)=0$), with $h(0)=0$ ($w(0)=+3$), giving $m=2N+3$. Any weight-23/24 codeword touching an empty or zero coset has $\Delta m \ge (-2) + 4(0) + 3 = +1 > 0$, and any 6-subset avoiding $t$ has $\Delta m \ge 0$; thus $\Delta m < 0$ (namely $-2$) occurs in pure $\RM_{23/24}^U$ if and only if $\{u_1,\dots,u_N\}$ contains a distinct 5-XOR (and every witnessing move is all-active, so the lower bound applies directly to all-active Case $(0,0)$ search as well).
-\emph{Bridge from Conjecture~1.4 of~\cite{dinur2021fine}}: Conjecture~1.4 concerns finding a distinct $k$-XOR witness with constant probability on $N$ i.i.d.\ uniform vectors in $\F^q$ at critical dimension $q = k\log_2 N + O(1)$. First, a uniform sample contains $0$ or a duplicate with probability $O(N^2/2^q) = o(1)$; rejecting such inputs loses only $o(1)$ success probability, and zero-padding embeds into any higher dimension $d\ge q$ (reserving one extra coordinate for the parity bit in 5-XOR). Second, standard decision-to-search self-reduction recovers a witness from any decision (or optimization) oracle with only polylogarithmic overhead: in each round, partition the surviving vectors into $2k$ equal blocks and test-delete blocks sequentially, committing each deletion for which the oracle still answers YES; every remaining block must intersect every surviving $k$-XOR witness, so at most $k$ blocks survive, halving the input size per round and yielding a witness in $O(k\log N)$ oracle calls (for bounded-error oracles, amplifying single-call accuracy by $O(\log\log N)$ repetitions and verifying the final XOR keeps total overhead polylogarithmic). Thus any expected $O(m^{3-\varepsilon})$-time word-RAM algorithm ($\varepsilon>0$) for either target problem would refute Conjecture~1.4 for $k\in\{5,6\}$.
+(2) \emph{Forward reductions and bridge from Conjecture~1.4 of~\cite{dinur2021fine}}:
+For \emph{distinct 6-XOR}: given $N$ distinct vectors $v_1,\dots,v_N\in\F^d\setminus\{0\}$, embed $\F^d$ in the first $d$ coordinates of $\F^{d+2}$, set $U=\langle e_{d+1}, e_{d+2}\rangle$ ($V\cong\F^d$), and define $P = \bigcup_{i=1}^N \{v_i, v_i\oplus e_{d+1}, v_i\oplus e_{d+2}\}$ ($m=3N$). Every coset occupancy is valid: $h(v_i)=3$ ($w=-2$), $h(0)=0$ ($w=+3$), and $h(c)=0$ ($w=+4$) elsewhere. A 6-coset codeword achieves $\Delta m = -12$ iff $S\subseteq\{v_1,\dots,v_N\}$ with $\bigoplus S = 0$; any 6-set touching $V\setminus\{v_1,\dots,v_N\}$ has $\Delta m \ge 5(-2)+3=-7>-12$, and any 4-cube has $\Delta m \ge 4(-2)=-8>-12$.
+For \emph{distinct 5-XOR}: given $N$ distinct nonzero $u_1,\dots,u_N\in\F^{d-1}\setminus\{0\}$, append a parity bit to form $t=(0,1)\in\F^d$ and $v_i=(u_i,1)\in\F^d\setminus\{0,t\}$; then $\bigoplus_{r=1}^5 v_{i_r}=t \iff \bigoplus_{r=1}^5 u_{i_r}=0$. Placing 3 points in $t+U$ ($w(t)=-2$) and 2 points in each $v_i+U$ ($w(v_i)=0$) with $h(0)=0$ ($w(0)=+3$) gives $m=2N+3$. Any RM24 move touching an empty or zero coset has $\Delta m \ge (-2)+4(0)+3=+1>0$, and any 6-subset avoiding $t$ has $\Delta m\ge 0$; thus $\Delta m<0$ (namely $-2$) occurs in pure $\RM_{23/24}^U$ (and in all-active search) iff $\{u_1,\dots,u_N\}$ contains a distinct 5-XOR.
 
-(3) \emph{Correctness (soundness, completeness, and optimality)}: Every candidate returned by a bucket query consists of two disjoint active triples $A,B$ sharing the same XOR sum ($s(A)\oplus s(B)=0$), hence forms a valid 6-coset codeword in $\RM_{23/24}^U$ with cost $w(A)+w(B)\le\tau$. Conversely, let $S^*\subset\mathcal{A}$ be any optimal all-active 6-coset codeword with $w(S^*)\le\tau$. By Lemma~\ref{lem:balanced}, $S^*$ admits a partition $S^* = A^*\sqcup B^*$ into disjoint triples with $s(A^*)=s(B^*)$, $w(A^*)\le m_{\mathrm{half}}$, and $w(B^*)\le w_{\max}$. Under the full probe rule ($w(B)\le w_{\max}$), $A^*$ is inserted into bucket $B_{s(A^*)}$ in Phase~1 and $B^*$ probes $B_{s(B^*)}$, returning a disjoint triple $A'$ with $w(A')\le w(A^*)$ by Lemma~\ref{lem:avoid}, so $w(A')+w(B^*)\le w(S^*)$. Under the equivalent online query-before-insert formulation, if $w(B^*)\le m_{\mathrm{half}}$ then both $A^*$ and $B^*$ enter Phase~1 and whichever arrives second queries the bucket already containing the earlier half (returning a disjoint partner at least as light); if $w(B^*)>m_{\mathrm{half}}$, then $A^*$ is already in the bucket when $B^*$ streams in Phase~2. Combining with Part~(1) yields the exact thresholded return guarantee.
+To bridge from Conjecture~1.4 of~\cite{dinur2021fine} (finding a distinct $k$-XOR witness with constant probability on $N$ i.i.d.\ uniform vectors in $\F^q$ at $q = k\log_2 N + O(1)$): a uniform sample contains $0$ or a duplicate with probability $O(N^2/2^q) = o(1)$, so rejecting such inputs loses only $o(1)$ success probability, and zero-padding embeds into any $d\ge q$ (reserving one extra coordinate for the parity bit in 5-XOR). Standard decision-to-search self-reduction recovers a witness from any decision/optimization oracle in $O(k\log N)$ calls (partition surviving vectors into $2k$ equal blocks each round and commit every block deletion that preserves YES; at most $k$ blocks survive per round, halving size; for bounded-error oracles, $O(\log\log N)$ amplification plus final XOR verification keeps overhead polylogarithmic). Thus any expected $O(m^{3-\varepsilon})$-time word-RAM algorithm ($\varepsilon>0$) refutes Conjecture~1.4 for $k\in\{5,6\}$.
 
-\emph{Complexity}: Partition the active cosets $\mathcal{A}$ in expected $O(m+1)$ time into the $8$ constant weight buckets $\mathcal{B}_w := \{c\in\mathcal{A}: w(c)=w\}$ ($w\in\{-4,-3,-2,-1,0,1,2,3\}$). Rather than enumerating coarser subsets and filtering afterward (which would waste $\Theta(k_1^2)$ time when $k_{\le -3}=0$ and $k_- > 0$), we \emph{first} select the admissible ordered weight-type triples $(w_a \le w_b \le w_c)$ satisfying $w_a+w_b+w_c \le m_{\mathrm{half}}$ (for build) or $\le w_{\max}$ (for probe)---a constant subset of at most $\binom{8+2}{3}=120$ weight types---and then iterate directly over $\mathcal{B}_{w_a}\times\mathcal{B}_{w_b}\times\mathcal{B}_{w_c}$ with strictly increasing within-bucket indices whenever two or more buckets coincide, ensuring three distinct cosets (equivalently, our Rust implementation iterates with strictly increasing indices $i < j < \ell$ over the weight-sorted active list, breaking out of the outer loop once $w_i + w_{i+1} + w_{i+2}$ exceeds the weight bound and out of the middle loop once $w_i + w_j + w_{j+1}$ exceeds it, so every prefix entering a loop generates at least one admissible triple and enumeration overhead charges directly to the admissible triple count). Grouping admissible weight types by their number $p_+\in\{0,1,2,3\}$ of positive weights:
+(3) \emph{MITM correctness and exact weight-type complexity}:
+Every bucket-query hit pairs two disjoint active triples $A,B$ with $s(A)=s(B)$, forming a valid 6-coset codeword in $\RM_{23/24}^U$ of cost $w(A)+w(B)\le\tau$. Conversely, any optimal all-active $S^*\subset\mathcal{A}$ with $w(S^*)\le\tau$ splits by Lemma~\ref{lem:balanced} into $S^*=A^*\sqcup B^*$ with $w(A^*)\le m_{\mathrm{half}}$ and $w(B^*)\le w_{\max}$. Under the online \emph{query-before-insert} formulation (querying then inserting each Phase-1 triple $w(T)\le m_{\mathrm{half}}$ in 13-bucket non-decreasing weight order, then streaming $m_{\mathrm{half}}<w(B)\le w_{\max}$ in Phase~2 with zero insertion): if $w(B^*)\le m_{\mathrm{half}}$, whichever of $A^*,B^*$ arrives second probes a bucket already containing the earlier half (or a disjoint representative no heavier than it by Lemma~\ref{lem:avoid}); if $w(B^*)>m_{\mathrm{half}}$, then $A^*$ is already stored when $B^*$ streams in Phase~2. Combining with Part~(1) yields the exact thresholded return guarantee.
+
+For complexity, partition $\mathcal{A}$ in expected $O(m+1)$ time into the 8 weight buckets $\mathcal{B}_w := \{c\in\mathcal{A}: w(c)=w\}$ ($w\in\{-4,\dots,3\}$). Select admissible ordered weight triples $(w_a\le w_b\le w_c)$ with $w_a+w_b+w_c \le m_{\mathrm{half}}$ (build) or $\le w_{\max}$ (probe)---at most $\binom{10}{3}=120$ types---and iterate over $\mathcal{B}_{w_a}\times\mathcal{B}_{w_b}\times\mathcal{B}_{w_c}$ with strictly increasing indices within equal buckets. Grouping by the count $p_+\in\{0,1,2,3\}$ of positive weights:
 \begin{itemize}
-    \item $p_+=0$ (all 3 drawn from $\mathcal{N}\cup\mathcal{Z}$): at most $\binom{k_{\le 0}}{3} = O(k_{\le 0}^3)$ triples (build and probe).
-    \item $p_+=1$, ordinary nonzero coset ($w_c=2$): for $\tau=-1$, $w_a+w_b+2\le 1$ requires $w_a\le -1$, so $a$ is drawn from $\mathcal{N}$ and $b$ from $\mathcal{N}\cup\mathcal{Z}$, generating at most $k_- k_{\le 0} k_1 = O(k_- k_{\le 0} k_1)$ triples (build and probe).
-    \item $p_+=1$, unique zero-coset $c=0$ ($w(0)\in\{1,3\}$): includes $(0,0,1)$, generating at most $\binom{k_{\le 0}}{2} = O(k_{\le 0}^2) \subseteq O(k_{\le 0}^3)$ triples.
-    \item $p_+=2$: for build ($\tau=-1$, $w\le -1$), two ordinary singletons ($w_b=w_c=2$) are inadmissible ($-4+2+2=0>-1$) and only the weight type $(-4,1,2)$ arises ($\le k_{\le -3} k_1 \le k_- k_{\le 0} k_1$). For probe ($\tau=-1$, $w\le 1$), two ordinary singletons ($w_b=w_c=2$) require $w_a\le -3$, so $a$ is drawn directly from $\mathcal{C}_{\le -3} = \mathcal{B}_{-4}\cup\mathcal{B}_{-3}$---generating at most $k_{\le -3}\binom{k_1}{2} = O(k_{\le -3} k_1^2)$ triples (strictly $0$ when $k_{\le -3}=0$); one zero-coset ($w(0)\in\{1,3\}$) plus one ordinary singleton ($w=2$) draws $a$ from $\mathcal{N}_{\le -2}$ when $w(0)=1$ ($\le k_- k_1$) or from $\mathcal{B}_{-4}$ for $(-4,3,2)$ when $w(0)=3$ ($\le k_{\le -3} k_1$), both absorbed into $O(k_- k_{\le 0} k_1)$.
-    \item $p_+=3$: no admissible weight type exists, as the smallest sum of three positive weights is $1+2+2=5>2$.
+    \item $p_+=0$ (all 3 from $\mathcal{N}\cup\mathcal{Z}$): $\le \binom{k_{\le 0}}{3} = O(k_{\le 0}^3)$ triples (build and probe).
+    \item $p_+=1$, ordinary nonzero coset ($w_c=2$): for $\tau=-1$, $w_a+w_b+2\le 1\Rightarrow w_a\le -1$, giving $O(k_- k_{\le 0} k_1)$ triples (build and probe).
+    \item $p_+=1$, zero-coset $c=0$ ($w(0)\in\{1,3\}$): includes $(0,0,1)$, $\le \binom{k_{\le 0}}{2} = O(k_{\le 0}^2) \subseteq O(k_{\le 0}^3)$.
+    \item $p_+=2$: for build ($\tau=-1, w\le -1$), two ordinary singletons ($w_b=w_c=2$) are inadmissible ($-4+2+2=0>-1$) and only $(-4,1,2)$ arises ($\le k_{\le -3}k_1 \le k_- k_{\le 0} k_1$). For probe ($\tau=-1, w\le 1$), two singletons force $w_a\le -3$ ($a\in\mathcal{C}_{\le -3}$, $\le k_{\le -3}\binom{k_1}{2} = O(k_{\le -3} k_1^2)$, zero when $k_{\le -3}=0$); one zero-coset plus one singleton draws $a\in\mathcal{N}_{\le -2}$ or $\mathcal{B}_{-4}$, absorbed into $O(k_- k_{\le 0} k_1)$.
+    \item $p_+=3$: impossible, since $1+2+2=5>2$.
 \end{itemize}
-For $\tau=0$ (build $w\le 0$, probe $w\le 2$), selecting admissible weight types first yields $O(k_{\le 0}^3)$ for $p_+=0$, $O(k_{\le 0}^2 k_1)$ for $p_+=1$ (since $(0,0,2)$ is now admissible), $O(k_- k_1^2)$ for $p_+=2$ (two ordinary singletons $w_b=w_c=2$ draw $a$ directly from $\mathcal{N}_{\le -2} = \mathcal{B}_{-4}\cup\mathcal{B}_{-3}\cup\mathcal{B}_{-2}$), and $0$ for $p_+=3$. Because the number of weight types is constant, generation time is proportional to the exact count of admissible triples; combining with Lemma~\ref{lem:avoid} (deterministic $O(1)$ per-bucket operations) and expected $O(1)$ hash-table indexing yields the stated expected time and space bounds.
+For $\tau=0$ (build $w\le 0$, probe $w\le 2$), the same grouping gives $O(k_{\le 0}^3)$, $O(k_{\le 0}^2 k_1)$, $O(k_- k_1^2)$, and $0$. Since $k_{\le 0}\le m/2$, $k_-\le\lfloor(m+1)/3\rfloor$, $k_{\le -3}\le\lfloor(m+1)/4\rfloor$, and $k_1\le m+1$, combining with Lemma~\ref{lem:avoid} and expected-$O(1)$ hashing gives the stated bounds.
 \end{proof}
 
-To focus 2D projections on dense quotient strata, we pair Theorem~\ref{thm:2d_complex} with three data-driven $U$-samplers (always taking distinct nonzero generators so $\dim U=2$): (i) a high-frequency difference heuristic selecting $U=\langle d_i,d_j\rangle$ from frequent pairwise differences (biasing toward multi-occupied cosets), (ii) triple-anchored planes $U=\langle p_1\oplus p_2, p_1\oplus p_3\rangle$ (guaranteeing $k_-\ge 1$), and (iii) 3-XOR zero-triangles $p_1\oplus p_2 = p_3\in P$ with $U=\langle p_1,p_2\rangle$ (guaranteeing punctured $w(0)=-3$, directly targeting odd weight-23 moves).
+\subsection{Proof of Theorem~\ref{thm:grassmannian}}
+\begin{proof}[Proof of Theorem~\ref{thm:grassmannian}]
+(1) Sort coset costs $a_1\le a_2\le\cdots\le a_{2r}$: if $a_1+a_2\ge 0$, then $a_2\ge 0$ and all $a_j\ge a_2\ge 0$, so $\sum a_j\ge 0$, proving the 4-cube equivalence. For the parallelogram core, shifting one point of a 5-subset of $\F^3$ to $0$ leaves 4 nonzero points; any 3 linearly independent ones $y_1,y_2,y_3$ leave $y_4\in\{y_i\oplus y_j, y_1\oplus y_2\oplus y_3\}$, forming either $\{0,y_i,y_j,y_4\}$ or $\{y_1,y_2,y_3,y_4\}$ as a zero-sum parallelogram (also kernel-verified in Lean~4 across all 256 subsets of $\F^3$). Inside $\F^n/U$, every 2D coset has $h_{\mathrm{eff}}\le 4$, so $h_{\mathrm{eff}}(C_1)+h_{\mathrm{eff}}(C_2)\ge 9$ forces $\max\ge 5$ ($d_3\in (H_4\oplus H_{\ge 1})\cup(H_3\oplus H_{\ge 2})$), and if $\max=5$ then $\min\ge 4$ (captured by probe-only updates from $(H_2\oplus H_2)\cup(H_3\oplus H_1)$ or an unmerged $H_4$ coset). For Unique-Core Rigidity, two distinct 4-point cosets $c_1+U, c_2+U$ merge under $W=U\oplus\langle c_1\oplus c_2\rangle$ into a full 3D coset of cost $\le -7$; since $m\ge 9$, another point exists in a distinct coset of cost $\le 6$, yielding $\Delta m\le -1$.
 
-\section{Experimental Evaluation}
-All algorithms are implemented in native Rust (\texttt{rustc 1.96.0}, \texttt{-O -C target-cpu=native}) and executed on a single 20-thread consumer CPU (zero GPUs, zero neural training, strictly zero ancillas).
+(2) Each $h_{\mathrm{eff}}=4,3,2$ coset contributes $\binom{4}{2}=6$, $\binom{3}{2}=3$, and $\binom{2}{2}=1$ pairs to $E_{d_1}\cup E_{d_2}\cup E_{d_3}$, giving $F(U)=6n_4+3n_3+n_2$. For any strictly improving $2r$-coset move, $8r-2\sum h_{\mathrm{eff}}\le -2$ (unpunctured) and $(8r+1)-2\sum h_{\mathrm{eff}}\le -1$ (punctured) both yield $\sum_{i=1}^{2r} h_{\mathrm{eff}}(C_i)\ge 4r+1$, i.e., $3n_4+2n_3+n_2\ge 2r+1$ with $n_4+n_3+n_2\le 2r$. Subtracting gives $2n_4+n_3\ge 1$, and adding yields $F(U)=(3n_4+2n_3+n_2)+(3n_4+n_3)\ge (2r+1)+1=2r+2$. Any 3 distinct points in an $h_{\mathrm{eff}}\ge 3$ coset exhibit all three pairwise differences $\{d_1,d_2,d_3\}$, and $f_{d_1}+f_{d_2}+f_{d_3}\ge 8$ with $f_{d_1}\ge f_{d_2}\ge f_{d_3}$ directly implies the stated adjacency bounds.
+\end{proof}
 
-\subsection{Exactness Verification and Micro-Benchmarks}
-\paragraph{Three-Way Threshold-Exhaustive Oracle Verification and Regression Tests.}
-Across 200 random and planted instances ($n\in\{8,\dots,12\}$, 400 $(\text{trial},\tau)$ checks for $\tau\in\{-1,0\}$), we audited \texttt{src/\allowbreak quotient\_\allowbreak rm24.rs} against a \emph{threshold-exhaustive oracle} separating all-active Case $(0,0)$ RM24, empty-coset RM24 (covering all $\Delta m\le 0$-feasible completions: Case $(0,1)$ 5-active+1-empty, Case $(0,2)$ 4-active+2-empty, and Case $(0,3)$ 3-active+3-empty; moves with $\le 2$ active cosets have $\Delta m\ge 2(-4)+4(4)=+8>0$), and RM16 optima (4-active, 3-active+1-empty, and 2-active+2-empty; moves with $\le 1$ active coset have $\Delta m\ge +8>0$):
-(i) the exact thresholded return guarantee of Theorem~\ref{thm:2d_complex}(3) held on \textbf{365/365} RM24-feasible checks (100\%);
-(ii) pure all-active Case $(0,0)$ optimality matched identically on all \textbf{134/134} checks where Case $(0,0)$ attained the RM24 optimum without top-5 RM16 dominance;
-(iii) top-5 RM16 dominance held on all \textbf{12/12} RM16-returning checks; and all 353 executed RM24 flips preserved the exact Full Signature~\eqref{eq:fullsig}.
-In addition, three targeted boundary regressions pass identically with exact \texttt{FullSignature} invariance:
-(a) the \emph{double-negative} $n=7, m=22$ test ($V=\F^5$, $h_U(1,2,3,4,8,12)=3$ with $w=-2$, $h_U(16)=4$ with $w=-4$, $h_U(0)=0$ with $w=+3$, where every active triple has $w\in\{-8,-6,-3,-1\}$ and Top-5 yields only $-8$), on which \texttt{search\_\allowbreak 2d\_\allowbreak rm24\_\allowbreak exact} returns the exact RM24 global optimum $\Delta m=-12$ on $\{1,2,3,4,8,12\}$ with $0$ Phase-2 probes (verifying online query-before-insert in Phase~1 for both $\tau=-1$ and $\tau=0$);
-(b) the $k=3$ joint-RM16 boundary $S=\{0,a,b,a\oplus b\}$ ($\Delta m=-7$); and
-(c) the $k=4$ neutral 3-active+3-empty RM24 boundary (returning $\Delta m=-8$, strictly dominating $0$).
+% ====================================================================
+\section{Higher-Weight Extension: Exact 2D-RM32 Search}\label{app:rm32}
+% ====================================================================
+A natural question is whether quotient-space reduction continues productively to weight-31/32 ($8$-coset) codewords in $\RM(n-4,n)^U$, or encounters a density phase boundary above weight~24. Our dominance and meet-in-the-middle machinery generalizes directly:
 
-\paragraph{Expected-$O(m)$ 3D Projection Speedup.}
-Averaged over $20{,}000$ 3D subspaces at $n=20$ (100\% exact output match): expected-$O(m)$ hash+scan reduces per-subspace latency from $286.7 \to \mathbf{133.0\,\mathrm{ns}}$ ($2.15\times$) at $m=39$, $459.4 \to \mathbf{216.2\,\mathrm{ns}}$ ($2.13\times$) at $m=59$, $617.5 \to \mathbf{276.8\,\mathrm{ns}}$ ($2.23\times$) at $m=77$, $1007.4 \to \mathbf{429.2\,\mathrm{ns}}$ ($2.35\times$) at $m=119$, and $1453.1 \to \mathbf{681.9\,\mathrm{ns}}$ ($2.13\times$) at $m=167$ ($>2.3\times 10^6$ global 3D projections/s per core).
+\begin{proposition}[Generalized Top-$(2r-1)$ Dominance and Exact 2D-RM32 Search]\label{prop:rm32}
+Fix any 2D subspace $U\in\Gr(2,n)$ ($n\ge 6$) with active cosets $\mathcal{A}$ ($k=|\mathcal{A}|$, $w(c)\in\{-4,-3,-2,-1,0,1,2,3\}$) and empty background cosets $\mathcal{E}=V\setminus\mathcal{A}$ ($w=4$).
+\begin{enumerate}
+    \item \textbf{Generalized Top-$(2r-1)$ Empty-Coset Dominance ($\forall r\ge 2$)}: Whenever $k\ge 2r-1$, let $c_1,\dots,c_{2r-1}\in\mathcal{A}$ be the $2r-1$ lightest active cosets and $e = \bigoplus_{i=1}^{2r-1} c_i$. Every valid $2r$-coset codeword ($|S|=2r$, $\bigoplus_{s\in S} s = 0$) containing at least one empty coset has cost $\Delta m(S) \ge \sum_{i=1}^{2r-1} w(c_i) + 4$. Moreover:
+    (A) if $e\notin\{c_1,\dots,c_{2r-1}\}$, then $\{c_1,\dots,c_{2r-1},e\}$ is a valid $2r$-coset codeword with cost $\le \sum_{i=1}^{2r-1} w(c_i)+4$;
+    (B) if $e=c_j$ for some $j$, then $\{c_1,\dots,c_{2r-1}\}\setminus\{c_j\}$ is a valid $(2r-2)$-coset codeword with cost $\sum_{i\neq j} w(c_i) \le \sum_{i=1}^{2r-1} w(c_i)+4$ (since $w(c_j)\ge -4$).
+    Specializing $r=3$ recovers Theorem~\ref{thm:2d_complex}(1) (Top-5 dominance for RM24), while $r=4$ yields expected-$O(m+1)$ Top-7 dominance collapsing all empty-coset 8-coset RM32 candidates to RM32 or RM24.
+    \item \textbf{Exact 4+4 Balanced-Split Bounds for All-Active 2D-RM32}: For every 8-element active set $S\subset\mathcal{A}$ (at most one odd weight from $c=0$) with total weight $\sum_{c\in S} w(c)\le\tau$, there exists a partition $S = A\sqcup B$ ($|A|=|B|=4$) satisfying:
+    (i) $w(A)\le -1$ and $w(B)\le +2$ for $\tau=-1$ (strictly improving);
+    (ii) $w(A)\le 0$ and $w(B)\le +2$ for all $\tau\le +2$ (neutral and uphill tunneling up to $\Delta m=+2$).
+    \item \textbf{Depth-4 Monien Avoidance-Tree Buckets}: Extending Lemma~\ref{lem:avoid} to $p=q=4$ (a 4-ary tree of depth $\le 4$ storing weight-ordered 4-tuple representatives) resolves exact minimum-weight $(4,4)$-disjoint bucket lookup in at most $5$ node visits (deterministic $O(1)$ per bucket), with at most $\sum_{d=0}^4 4^d = 341$ nodes per bucket.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Any $2r$-coset codeword with $e_{\mathrm{tot}}\ge 1$ empty cosets uses $2r-e_{\mathrm{tot}}$ active cosets of weight $<4$, hence has cost $\ge \sum_{i=1}^{2r-e_{\mathrm{tot}}} w(c_i) + 4 e_{\mathrm{tot}} \ge \sum_{i=1}^{2r-1} w(c_i) + 4$. Both cases (A) and (B) preserve even cardinality and zero XOR sum; in (A) $w(e)\le 4$, and in (B) $-w(c_j)\le 4$.
+(2) Verified exhaustively inside Lean~4's kernel by structural recursion over all non-decreasing shifted-$\mathbb{N}$ 8-tuples with at most one odd entry (494 strictly improving and 541 $\tau\le +2$ admissible weight multisets), depending solely on the single standard axiom \texttt{propext}.
+(3) Identical invariant induction to Lemma~\ref{lem:avoid} with branching factor $4$ and depth bound $d\le 4$: every recursive query step adds an element of $Q$ ($|Q|=4$) to $A_u$, forcing $A_u=Q$ by $d=4$ ($\le 5$ visits, $\le \sum_{d=0}^4 4^d = 341$ nodes).
+\end{proof}
 
-\paragraph{Exact 2D Weight-23/24 Lossless Pruning.}
-Evaluated over $1{,}500$ data-driven 2D subspaces on converged $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^9)$ and $\mathrm{MatMul}_{3\times 3}$ circuits (Fig.~\ref{fig:duel}(b)), Theorem~\ref{thm:2d_complex} achieves dramatic lossless reductions in materialized Phase-1 triples compared to naive $\binom{k}{3}$: on circuits with non-zero Phase-1 averages, pruning factors reach \textbf{$2{,}777\times$} on $\mathrm{GF}(2^5)$ ($27{,}399 \to 9.9$), \textbf{$11{,}510\times$} on $\mathrm{MatMul}_{3\times 3}$ ($140{,}009 \to 12.2$), \textbf{$20{,}256\times$} on $\mathrm{GF}(2^9)$ ($929{,}917 \to 45.9$), and \textbf{$25{,}421\times$} on $\mathrm{GF}(2^7)$ ($247{,}767 \to 9.7$); on $\mathrm{GF}(2^4)$, $\mathrm{GF}(2^6)$, and $\mathrm{GF}(2^8)$, \textbf{zero} Phase-1 triples are materialized across all $1{,}500$ subspaces (complete 100\% elimination of $7{,}081\text{--}702{,}729$ naive triples per subspace, avoiding any division-by-zero ratio). Runtime is only \textbf{$0.2\text{--}1.5\,\mu\mathrm{s}$ per 2D subspace} ($\tau=-1$) and $0.2\text{--}12.4\,\mu\mathrm{s}$ ($\tau=0$). Remarkably, on converged $\mathrm{GF}(2^6)$ ($T=77$) where 4,060 top 3D subspaces yield zero 4-cube moves (neither improving nor neutral), our exact 2D search discovers valid neutral weight-23/24 escape moves in $0.6\,\mu\mathrm{s}/U$.
+\paragraph{Empirical Weight-24 $\to$ Weight-32 Phase Boundary.}
+Probing \textbf{264,519,922} exact 2D-RM32 planes across 16 converged circuits (\texttt{src/rm32\_explorer.rs}, peak $3.09\times 10^6$ planes/s) finds \textbf{zero} strict weight-31/32 improvements on all 16/16 circuits (11/16 also exhibit zero neutral RM32 moves; 12,666 neutral RM32 jumps + TODD on the remaining 5/16 yield 0 drops), confirming a sharp density drop-off above weight~24.
 
-\subsection{Controlled 4-Way Head-to-Head Policy Duel}
-To evaluate our algorithmic components in \texttt{src/operator\_duel.rs} inside the \emph{exact same} Rust engine, Dirty-Pair FastTODD backend, random seeds (16 seeds/instances), and identical wall-clock budgets, we compare four search policies:
+% ====================================================================
+\section{Extended Experimental Results}\label{app:experiments}
+% ====================================================================
+
+\subsection{Oracle Verification and Micro-Benchmarks}
+\paragraph{Brute-Force Oracle Verification.}
+We audited every exact solver against independent exhaustive oracles:
+(i) \emph{Fixed-subspace 2D-RM24} (\texttt{src/quotient\_rm24.rs}): across 200 random/planted instances (400 $(\text{trial},\tau)$ checks, $\tau\in\{-1,0\}$) against a threshold-exhaustive oracle separating all-active RM24, empty-coset RM24 ($\ge 3$ active cosets; $\le 2$ active gives $\Delta m\ge +8$), and RM16 ($\ge 2$ active cosets), Theorem~\ref{thm:2d_complex}(3) held on \textbf{365/365} RM24-feasible checks, pure all-active optimality matched on \textbf{134/134}, top-5 RM16 dominance held on \textbf{12/12}, and boundary cases passed identically---including a double-negative $n=7, m=22$ instance ($\Delta m=-12$), $k=3$ RM16 ($\Delta m=-7$), and $k=4$ neutral RM24 ($\Delta m=-8$);
+(ii) \emph{Fixed-subspace 2D-RM32} (\texttt{src/rm32\_explorer.rs}): \textbf{50/50} random checks matched a brute-force $O(\binom{k}{8})$ oracle plus a planted $m=28\to\Delta m=-16$ boundary test;
+(iii) \emph{Full-Grassmannian $\Gr(3,n)$} (\texttt{src/exact\_global\_3d.rs}): \textbf{100/100} trials across $n\in\{6,7,8\}$ (enumerating all $1{,}395$ / $11{,}811$ / $97{,}155$ 3D subspaces, including planted oval zero-cosets without 3-XOR triangles) matched all \textbf{260,897} strictly improving 3D subspaces exactly;
+(iv) \emph{Full-Grassmannian $\Gr(2,n)$ RM23/24} (\texttt{src/exact\_global\_2d\_rm24.rs}): \textbf{100/100} trials across $n\in\{6,7,8\}$ (enumerating all $651$ / $2{,}667$ / $10{,}795$ 2D subspaces, including planted zero-parallelogram $F(U)=8$ boundary instances) matched all \textbf{20,776} strictly improving RM23/24 2D subspaces exactly.
+
+\paragraph{Fixed-Subspace 3D Throughput and 2D-RM24 Lossless Pruning.}
+Averaged over $20{,}000$ 3D subspaces at $n=20$, Theorem~\ref{thm:3d_om}'s hash-and-scan projection takes $\mathbf{133.0\,\mathrm{ns}}$ at $m=39$, $\mathbf{216.2\,\mathrm{ns}}$ at $m=59$, $\mathbf{276.8\,\mathrm{ns}}$ at $m=77$, $\mathbf{429.2\,\mathrm{ns}}$ at $m=119$, and $\mathbf{681.9\,\mathrm{ns}}$ at $m=167$ ($>2.3\times 10^6$ global 3D projections/s per core).
+For fixed-subspace 2D-RM24 over $1{,}500$ data-driven 2D subspaces on converged $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^9)$ and $\mathrm{MatMul}_{3\times 3}$ circuits (Fig.~\ref{fig:duel}(b)), Theorem~\ref{thm:2d_complex} achieves lossless pruning factors of \textbf{$2{,}777\times$} on $\mathrm{GF}(2^5)$ ($27{,}399 \to 9.9$), \textbf{$11{,}510\times$} on $\mathrm{MatMul}_{3\times 3}$ ($140{,}009 \to 12.2$), \textbf{$20{,}256\times$} on $\mathrm{GF}(2^9)$ ($929{,}917 \to 45.9$), and \textbf{$25{,}421\times$} on $\mathrm{GF}(2^7)$ ($247{,}767 \to 9.7$); on $\mathrm{GF}(2^4)$, $\mathrm{GF}(2^6)$, and $\mathrm{GF}(2^8)$, \textbf{zero} Phase-1 triples are materialized across all $1{,}500$ subspaces (100\% elimination of $7{,}081\text{--}702{,}729$ naive triples per subspace). Runtime is \textbf{$0.2\text{--}1.5\,\mu\mathrm{s}/U$} ($\tau=-1$) and $0.2\text{--}12.4\,\mu\mathrm{s}/U$ ($\tau=0$). To focus 2D projections on dense quotient strata inside heuristic search, we pair Theorem~\ref{thm:2d_complex} with three $U$-samplers (distinct nonzero generators): high-frequency difference pairs, triple-anchored planes ($k_-\ge 1$), and 3-XOR zero-triangles ($w(0)=-3$).
+
+\subsection{Controlled Four-Way Policy Duel}
+Inside the identical Rust engine, Dirty-Pair FastTODD backend, random seeds (16 seeds/instances), and wall-clock budgets (\texttt{src/operator\_duel.rs}), we compare four search policies:
 \textbf{Op1} Anchored 4-Cube sampling (\texttt{tcount-rm-lns} style~\cite{wang2026tcount});
-\textbf{Op2} Expected-$O(m)$ 3D Quotient \emph{without} the punctured zero-coset $-1$ bonus (up to 360 3D subspace draws per outer step);
+\textbf{Op2} Expected-$O(m)$ 3D Quotient \emph{without} the punctured zero-coset bonus (up to 360 3D draws/step);
 \textbf{Op3} Expected-$O(m)$ 3D Quotient \emph{with} punctured zero-coset (up to 360 3D draws/step); and
-\textbf{Op4} a 3D+2D-RM24 hybrid policy under the same wall-clock budget (allocating up to 260 3D draws/step, and when no strictly improving 3D move is found, up to 180 or 60 exact 2D weight-23/24 projections). Note that because Op3 and Op4 reallocate per-step sampling effort between 3D and 2D probes within the shared wall-clock budget, Table~\ref{tab:duel} compares two end-to-end search policies rather than an additive 2D pass on a fixed 3D trajectory. Moreover, the logged ratio \emph{Acc.\ / Att.} counts accepted (executed) moves in the numerator and all sampling attempts in the denominator (including rank-deficient draws that are immediately skipped, and combining 3D and 2D attempts in Op4).
+\textbf{Op4} a 3D+2D-RM24 hybrid policy under the same wall-clock budget (up to 260 3D draws/step, plus up to 180 or 60 exact 2D-RM24 projections when no strictly improving 3D move is found). Note that \emph{Acc.\ / Att.} counts executed moves over all sampling attempts (including rank-deficient draws, combining 3D and 2D attempts in Op4).
 
 \begin{table}[t]
 \centering
-\caption{Controlled 4-way policy duel (archived 16-seed/16-instance run; identical engine, Dirty-Pair FastTODD backend, and wall-clock budget). \emph{Acc.\ / Att.\ (Rate)} reports accepted moves divided by total sampling attempts (including rank-deficient draws; Op4 combines 3D and 2D attempts). Best mean per benchmark in \textbf{bold}. See text for independent-rerun variance.}
+\caption{Controlled 4-way policy duel (16-seed/16-instance run; identical engine, Dirty-Pair FastTODD backend, and wall-clock budget). Best mean per benchmark in \textbf{bold}. See text for repeat-run variance.}
 \label{tab:duel}
 \small
 \resizebox{\textwidth}{!}{%
@@ -416,90 +609,98 @@ Rand $n=12$ ($3.5\mathrm{s}$) & Mean (Min) & $52.88$ ($47$) & $46.88$ ($43$) & $
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_operator_duel.pdf}
-\caption{(a) Controlled 4-way policy duel (archived run, identical backend and wall-clock budgets): Anchored 4-Cube sampling suffers a $3.6\times\text{--}91.9\times$ lower accepted-move-to-attempt ratio than Op3 across all six suites ($4.3\times\text{--}22.7\times$ on an independent rerun), while our quotient policies cut mean $T$-count by up to $12.5\%$. (b) Exact 2D weight-23/24 Balanced-Split pruning cuts materialized triples by $2{,}777\times\text{--}25{,}421\times$ losslessly on non-zero Phase-1 instances and eliminates 100\% of Phase-1 triples on $\mathrm{GF}(2^4), \mathrm{GF}(2^6), \mathrm{GF}(2^8)$ ($0.2\text{--}1.5\,\mu\mathrm{s}$ per 2D subspace); exact $0.0$ averages are drawn at a floor height of $0.6$ on the log axis for visibility, with exact numeric means annotated above each bar.}
+\caption{(a) Controlled 4-way policy duel (identical backend and wall-clock budgets): Anchored 4-Cube sampling suffers a $3.6\times\text{--}91.9\times$ lower accepted-move-to-attempt ratio than Op3 across all six suites ($4.3\times\text{--}22.7\times$ on a second independent run), while our quotient policies cut mean $T$-count by up to $12.5\%$. (b) Exact 2D weight-23/24 Balanced-Split pruning cuts materialized triples by $2{,}777\times\text{--}25{,}421\times$ losslessly on non-zero Phase-1 instances and eliminates 100\% of Phase-1 triples on $\mathrm{GF}(2^4), \mathrm{GF}(2^6), \mathrm{GF}(2^8)$ ($0.2\text{--}1.5\,\mu\mathrm{s}/U$); exact $0.0$ averages are drawn at a floor height of $0.6$ on the log axis for visibility.}
 \label{fig:duel}
 \end{figure}
 
-Table~\ref{tab:duel} and Fig.~\ref{fig:duel}(a) establish three empirical findings (and we explicitly report run-to-run variance from an independent local wall-clock rerun):
-(1) \textbf{Rapid Accepted-Move-Rate Collapse of Anchored Sampling}: Because Op1 tests a single anchored 4-cube per attempt whereas Op2--Op4 optimize over all $\binom{2^{n-3}}{2}$ coset pairs per full-rank 3D subspace, Op3 achieves a \textbf{$3.6\times\text{--}91.9\times$ higher accepted-move-to-attempt ratio} than Op1 across all six suites in the archived run ($1.1\times\text{--}104.2\times$ more accepted moves within budget; computed from raw counts). The gap widens dramatically with $n$: on $\mathrm{GF}(2^5)$ ($n=15$), Op1 drops to $43 / 656{,}689$ ($0.0065\%$) vs.\ $1{,}372 / 965{,}241$ ($0.1421\%$, $21.7\times$) for Op3; on $\mathrm{GF}(2^6)$ ($n=18$), Op1 collapses to $9 / 520{,}800$ ($0.0017\%$, zero improving moves) vs.\ $938 / 590{,}683$ ($0.1588\%$, $91.9\times$) for Op3; on random $n=12$, Op1 stalls at $52.88$ vs.\ $46.25$ for Op4 ($-6.63$ $T$-gates, $-12.5\%$). On an independent rerun under identical wall-clock budgets, Op3 maintained a strictly higher accepted-move ratio on all six benchmarks ($4.3\times\text{--}22.7\times$ vs.\ Op1), confirming the directional scaling collapse while reflecting expected wall-clock run-to-run variance in single-run extreme ratios.
-(2) \textbf{Punctured Zero-Coset Trade-off}: Comparing Op2 vs.\ Op3 in the archived run improves mean $T$-count on 4 of 6 benchmarks (by $-0.12$ to $-0.50$ $T$-gates, and lowering minimum $T$ on random $n=12$ from $43\to 41$), ties identically on $\mathrm{GF}(2^6)$ ($125.00$), and exhibits a slight mean regression on $\mathrm{GF}(2^5)$ ($+0.50$) under the fixed wall-clock budget---illustrating the distinction between expanding the accessible local neighborhood (enabling odd-parity moves) and finite-horizon heuristic search variance.
-(3) \textbf{Non-Triviality of Exact 2D Weight-23/24 Search \& Run-to-Run Variance}: Op4 executes strictly improving ($\Delta m<0$) weight-23/24 reductions on \emph{every single benchmark} (\textbf{59} strictly improving RM24 moves total in the archived run, winning 5/6 means; \textbf{55} strictly improving RM24 moves across all six suites in the independent rerun, winning 4/6 means: $\mathrm{GF}(2^5)$ $86.38$ vs.\ Op2 $87.00$, $\mathrm{GF}(2^6)$, Rand $n=11$, Rand $n=12$, while Op2 won $\mathrm{GF}(2^4)$ $42.75$ vs.\ $43.75$ and Op3 edged Rand $n=10$ $29.50$ vs.\ $29.62$). Exact per-benchmark rankings among Op2--Op4 should therefore be interpreted as single-run observations under wall-clock termination rather than deterministic orderings.
+Table~\ref{tab:duel} and Fig.~\ref{fig:duel}(a) confirm: (1) Op3 achieves a $3.6\times\text{--}91.9\times$ higher accepted-move-to-attempt ratio than Op1 across all six suites ($4.3\times\text{--}22.7\times$ on a second independent run), widening sharply with $n$ ($\mathrm{GF}(2^6)$: $0.0017\%$ vs.\ $0.1588\%$); (2) Op3 improves mean $T$-count over Op2 on 4/6 suites ($-0.12$ to $-0.50$), ties on $\mathrm{GF}(2^6)$, and shows $+0.50$ on $\mathrm{GF}(2^5)$; (3) Op4 executes strictly improving RM24 moves on all 6 suites across both runs (59 and 55 moves, achieving the lowest mean on 5/6 and 4/6 suites respectively).
 
-\subsection{Direct Complementary Stacking on Official \texttt{VarTODD} C++ Outputs and \texttt{PolyTof} Benchmarks}
-To test empirical complementarity with existing 2026 compilers without conflating different 1D TODD implementations, we imported the official \texttt{.npy} benchmark matrices from the \texttt{VarTODD} repository~\cite{vartodd2026}---namely the Vandaele no-ancilla $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ suite, the Khoruzhii \texttt{polytof} best CP-rank $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ suite~\cite{khoruzhii2025polytof}, and the 61-qubit \texttt{adder\_8} circuit---and ran \emph{two} clean stacking protocols:
-\begin{enumerate}
-    \item \textbf{Protocol 1 (Direct Post-Optimization on Unmodified Official \texttt{VarTODD} C++ Outputs)}: We compiled the unmodified official \texttt{VarTODD} C++ core (\texttt{src/core/*.cpp}), ran its \texttt{vartodd\_\allowbreak fasttodd\_\allowbreak mimic} solver across 16 seeds to full termination ($0.06\text{--}8.4\,\mathrm{s}$ per benchmark; strictly stronger than single-seed \texttt{gf\_comparison.csv}), and fed those exact final output matrices directly into our 3D-$O(m)$ + Exact 2D-RM24 post-optimizer (5--10\,s, 16 threads, preserving Full Signature~\eqref{eq:fullsig}). Note that Protocol~1 intentionally allocates additional post-optimization time \emph{after} \texttt{VarTODD} has reached its own converged local minima, testing complementary local-minimum escape rather than equal-wall-clock racing from scratch (which is isolated separately in Section~5.2).
-    \item \textbf{Protocol 2 (Stacking on 16-Start Full-Signature TODD Floors)}: Across 16 parallel workers under a fixed per-circuit wall-clock limit (2--7\,s), we select the lowest-$T$-count converged full-signature 1D TODD output matrix as the common starting state and apply the identical 3D-$O(m)$ + Exact 2D-RM24 post-optimizer (4--10\,s across 16 workers).
-\end{enumerate}
+\subsection{Complete Benchmark and Certification Tables}
+Tables~\ref{tab:unified} and~\ref{tab:grassmannian} provide the complete per-circuit breakdowns backing \S\ref{sec:protocols} and \S\ref{sec:diag}.
 
 \begin{table}[t]
 \centering
-\caption{Complementary stacking on official 2026 benchmark matrices from \texttt{VarTODD}~\cite{vartodd2026} and \texttt{PolyTof}~\cite{khoruzhii2025polytof} (archived certified run backed by all exported QASM circuits): Protocol~1 stacks directly on unmodified 16-seed official \texttt{VarTODD} C++ output matrices; Protocol~2 stacks on time-bounded 16-start full-signature TODD floors. \emph{RM24 Imp (16w)} reports the aggregate count of strictly improving ($\Delta m<0$) RM24 moves executed across all 16 parallel Protocol~1 workers (not a single monotone trajectory). Best archived result per row in \textbf{bold}; see text for independent wall-clock rerun totals ($12/14$, $-52$, Vandaele row-wise best $793$).}
-\label{tab:stacking}
+\caption{Unified single-run evaluation (12 threads, 60\,s stagnation patience / 600\,s hard cap; Protocol~B actual runtimes $60.0\text{--}105.7\,\mathrm{s}$; all circuits verified) on the official Vandaele and Khoruzhii \texttt{PolyTof} suites~\cite{vartodd2026,khoruzhii2025polytof}. Protocol~A starts from raw parity matrices (\texttt{--raw}); Protocol~B stacks directly on unmodified 16-seed official \texttt{VarTODD} C++ outputs. Best single-run protocol per row in \textbf{bold}.}
+\label{tab:unified}
 \small
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lrrrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Benchmark Matrix & $n$ & Init $T$ & VarTODD CSV & \multicolumn{2}{c}{Protocol 1: Official VarTODD C++} & RM24 Imp & \multicolumn{2}{c}{Protocol 2: 16$\times$FS-TODD} & Best Gain \\
-\cmidrule(lr){5-6}\cmidrule(lr){8-9}
- & & & \cite{vartodd2026} & 16-Seed Out & +Direct Stack & (16w, P1) & Floor & +Stack & vs CSV / VT16 \\
+Benchmark Matrix & $n$ & Raw $T$ & VarTODD CSV~\cite{vartodd2026} & Official VarTODD (16-seed) & Protocol~A (\texttt{--raw}) & Protocol~B (Direct Stack) & Prot.~B Gain vs.\ VT16 \\
 \midrule
-\multicolumn{10}{@{}l}{\textit{Suite A: Vandaele No-Ancilla $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ (Direct Stack reduces 6/7 beyond 16-seed official VarTODD: $909 \to 871$, $-38$)}} \\
-\texttt{gf2\^{}4\_410}   & 12 & 56  & 41  & 41  & 41 ($0$)   & 0  & 41  & \textbf{39} ($-2$)  & $-2$ / $-2$ \\
-\texttt{gf2\^{}5\_520}   & 15 & 98  & 71  & 67  & 51 ($-16$) & \textbf{5}  & 67  & \textbf{47} ($-20$) & $-24$ / $-20$ \\
-\texttt{gf2\^{}6\_610}   & 18 & 132 & 103 & 87  & \textbf{79} ($-8$)  & \textbf{13} & 87  & 83 ($-4$)  & $-24$ / $-8$ \\
-\texttt{gf2\^{}7\_710}   & 21 & 164 & 117 & 115 & 113 ($-2$) & 0  & 115 & \textbf{107} ($-8$) & $-10$ / $-8$ \\
-\texttt{gf2\^{}8\_84320} & 24 & 189 & 139 & 135 & \textbf{131} ($-4$) & 0  & 143 & 135 ($-8$) & $-8$ / $-4$ \\
-\texttt{gf2\^{}9\_940}   & 27 & 320 & 229 & 219 & 217 ($-2$) & \textbf{2}  & 186 & \textbf{178} ($-8$) & $-51$ / $-41$ \\
-\texttt{gf2\^{}10\_1030} & 30 & 334 & 255 & 245 & 239 ($-6$) & 0  & 218 & \textbf{204} ($-14$)& $-51$ / $-41$ \\
+\multicolumn{8}{@{}l}{\textit{Suite A: Vandaele No-Ancilla $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ (Prot.~A: $-18.43\%$ vs.\ CSV; Prot.~B: 7/7 reduced, $-86$ vs.\ VT16)}} \\
+\texttt{vandaele\_gf2\^{}4}  & 12 & 56  & 41  & 41  & \textbf{39}  & \textbf{39}  & $-2$ \\
+\texttt{vandaele\_gf2\^{}5}  & 15 & 98  & 71  & 67  & \textbf{47}  & \textbf{47}  & $-20$ \\
+\texttt{vandaele\_gf2\^{}6}  & 18 & 132 & 103 & 87  & \textbf{79}  & \textbf{79}  & $-8$ \\
+\texttt{vandaele\_gf2\^{}7}  & 21 & 164 & 117 & 115 & \textbf{105} & 109          & $-6$ \\
+\texttt{vandaele\_gf2\^{}8}  & 24 & 189 & 139 & 135 & 135          & \textbf{129} & $-6$ \\
+\texttt{vandaele\_gf2\^{}9}  & 27 & 320 & 229 & 219 & \textbf{171} & 217          & $-2$ \\
+\texttt{vandaele\_gf2\^{}10} & 30 & 334 & 255 & 245 & \textbf{203} & \textbf{203} & $-42$ \\
+\textbf{Vandaele Subtotal (7)} & --- & \textbf{1,293} & \textbf{955} & \textbf{909} & \textbf{779} & \textbf{823} & $\mathbf{-86\;(-9.46\%)}$ \\
 \midrule
-\multicolumn{10}{@{}l}{\textit{Suite B: Khoruzhii \texttt{PolyTof} Best CP-Rank Matrices (Direct Stack reduces 4/7 beyond 16-seed official VarTODD: $727 \to 707$, $-20$)}} \\
-\texttt{polytof\_gf2\^{}4}  & 12 & 63  & --- & 43  & \textbf{39} ($-4$)  & 0  & 45  & 43 ($-2$)  & $-4$ vs VT16 \\
-\texttt{polytof\_gf2\^{}5}  & 15 & 91  & --- & 61  & \textbf{61} ($0$)   & 0  & 64  & \textbf{61} ($-3$)  & $0$ vs VT16 \\
-\texttt{polytof\_gf2\^{}6}  & 18 & 105 & --- & 79  & \textbf{79} ($0$)   & 0  & 81  & \textbf{79} ($-2$)  & $0$ vs VT16 \\
-\texttt{polytof\_gf2\^{}7}  & 21 & 150 & --- & 105 & \textbf{103} ($-2$) & \textbf{1}  & 103 & \textbf{103} ($0$)  & $-2$ vs VT16 \\
-\texttt{polytof\_gf2\^{}8}  & 24 & 168 & --- & 125 & \textbf{125} ($0$)  & 0  & 134 & 127 ($-7$) & $0$ vs VT16 \\
-\texttt{polytof\_gf2\^{}9}  & 27 & 210 & --- & 147 & \textbf{139} ($-8$) & \textbf{26} & 142 & 141 ($-1$) & $-8$ vs VT16 \\
-\texttt{polytof\_gf2\^{}10} & 30 & 231 & --- & 167 & \textbf{161} ($-6$) & \textbf{1}  & 183 & 167 ($-16$)& $-6$ vs VT16 \\
+\multicolumn{8}{@{}l}{\textit{Suite B: Khoruzhii \texttt{PolyTof} Best CP-Rank $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ (Prot.~B breaks below 700 in a single run: 6/7 reduced)}} \\
+\texttt{polytof\_gf2\^{}4}   & 12 & 63  & --- & 43  & \textbf{39}  & \textbf{39}  & $-4$ \\
+\texttt{polytof\_gf2\^{}5}   & 15 & 91  & --- & 61  & 63           & \textbf{61}  & $0$ \\
+\texttt{polytof\_gf2\^{}6}   & 18 & 105 & --- & 79  & \textbf{77}  & \textbf{77}  & $-2$ \\
+\texttt{polytof\_gf2\^{}7}   & 21 & 150 & --- & 105 & \textbf{101} & \textbf{101} & $-4$ \\
+\texttt{polytof\_gf2\^{}8}   & 24 & 168 & --- & 125 & 131          & \textbf{123} & $-2$ \\
+\texttt{polytof\_gf2\^{}9}   & 27 & 210 & --- & 147 & \textbf{139} & \textbf{139} & $-8$ \\
+\texttt{polytof\_gf2\^{}10}  & 30 & 231 & --- & 167 & 165          & \textbf{159} & $-8$ \\
+\textbf{PolyTof Subtotal (7)} & --- & \textbf{1,018} & --- & \textbf{727} & \textbf{715} & \textbf{699} & $\mathbf{-28\;(-3.85\%)}$ \\
 \midrule
-\multicolumn{10}{@{}l}{\textit{Suite C: Wide Circuit ($n=61$) \& Stand-Alone Dual-Rank Schoolbook Benchmarks}} \\
-\texttt{adder\_8} (VarTODD) & 61 & 173 & --- & \textbf{117} & \textbf{117} ($0$) & 0 & 122 & 118 ($-4$) & --- \\
-$\mathrm{GF}(2^4\text{--}2^9)$ (schoolbook) & 12--27 & 68--455 & --- & --- & --- & --- & --- & \textbf{39, 59, 77, 119, 167, 183} & --- \\
-$\mathrm{MatMul}_{2\times 2, 3\times 3}$ (schoolbook) & 12, 27 & 56, 189 & --- & --- & --- & --- & 32, 104 & \textbf{31, 99} ($-1,-5$) & --- \\
+\textbf{Arithmetic Total (14)} & --- & \textbf{2,311} & --- & \textbf{1,636} & \textbf{1,494} & \textbf{1,522} & $\mathbf{-114\;(-6.97\%)}$ \\
+\midrule
+\texttt{adder\_8} (wide, $n=61$) & 61 & 173 & --- & 117 & \textbf{117} (3.4\,s) & --- & --- \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\begin{figure}[t]
+\begin{table}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig2_orthogonal_stacking.pdf}
-\caption{Direct complementary stacking on actual 16-seed unmodified official \texttt{VarTODD} C++ outputs: (a) Vandaele $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ suite---direct stacking breaks 6/7 16-seed official \texttt{VarTODD} local minima ($-38$ gates total, including $\mathrm{GF}(2^5): 67\to 51$ and $\mathrm{GF}(2^6): 87\to 79$, with 13 aggregate strictly improving RM24 moves across the 16 parallel workers); combined with Protocol~2, total $T$-count drops $955\to\mathbf{785}$ ($-17.8\%$ vs.\ published \texttt{VarTODD} CSV); (b) Khoruzhii \texttt{polytof} best CP suite---direct stacking breaks 4/7 16-seed official \texttt{VarTODD} outputs ($-20$ gates total, including $\mathrm{GF}(2^9): 147\to\mathbf{139}$ with 26 aggregate strictly improving RM24 moves across the 16 workers, and $\mathrm{GF}(2^{10}): 167\to\mathbf{161}$).}
-\label{fig:stacking}
-\end{figure}
+\caption{Exact single-threaded Grassmannian local-minimality certification (Theorem~\ref{thm:grassmannian}) across representative converged circuits ($n=15\text{--}96$) and official 16-seed \texttt{VarTODD} outputs: zero strictly improving moves exist anywhere in $\Gr(3,n)$ or $\Gr(2,n)$ RM23/24 on all 17 converged circuits, while hidden 3D drops on two \texttt{VarTODD} outputs are found in milliseconds.}
+\label{tab:grassmannian}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Circuit & $n$ & $T$ & \multicolumn{3}{c}{Exact Global $\Gr(3,n)$ (4-Cube \& Multi)} & \multicolumn{4}{c}{Exact Global $\Gr(2,n)$ RM23/24 ($F(U)\ge 8$)} & Status \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-10}
+ & & & $|\mathcal{U}_4|$ & $\mathrm{UB}\ge 9$ & Time & $\binom{m+1}{3}$ & $|\mathcal{U}_{\mathrm{cand}}|$ & Pruning & Time & (Both Move Sets) \\
+\midrule
+\texttt{Ours: giga\_gf25} & 15 & 47 & 49 & 42 & 0.3\,ms & 17,296 & 10 & $1{,}730\times$ & 0.1\,ms & Exact local min \\
+\texttt{Ours: giga\_gf26} & 18 & 77 & 31 & 18 & 0.5\,ms & 76,076 & 1 & $76{,}076\times$ & 0.2\,ms & Exact local min \\
+\texttt{Ours: giga\_gf210\_khor} & 30 & 155 & 152 & 282 & 2.2\,ms & 620,620 & 420 & $1{,}478\times$ & 2.2\,ms & Exact local min \\
+\texttt{Upstream: giga\_gf213} & 39 & 293 & 210 & 180 & 19.0\,ms & 4,192,244 & 69 & $60{,}757\times$ & 6.2\,ms & Exact local min \\
+\texttt{Ours: giga\_gf216} & 48 & 383 & 217 & 153 & 15.4\,ms & 9,363,584 & 28 & $334{,}414\times$ & 6.7\,ms & Exact local min \\
+\texttt{Ours: wang\_ham15\_h8} & 58 & 95 & 114 & 648 & 1.2\,ms & 142,880 & 1,430 & $100\times$ & 4.3\,ms & Exact local min \\
+\texttt{Upstream: giga\_qcla\_mod7} & 84 & 153 & 105 & 252 & 6.2\,ms & 596,904 & 1,099 & $543\times$ & 11.2\,ms & Exact local min \\
+\texttt{Upstream: giga\_gf232} & 96 & 1,177 & 867 & 764 & 305.9\,ms & 271,755,176 & 241 & $\mathbf{1.13\times 10^6\times}$ & 210.8\,ms & Exact local min \\
+\midrule
+\texttt{VT16 vandaele\_gf25} & 15 & 67 & 104 & 186 & 0.5\,ms & --- & --- & --- & --- & \textbf{30 strict $\Gr(3,15)$ ($\Delta=-2$)} \\
+\texttt{VT16 polytof\_gf210} & 30 & 167 & 249 & 483 & 3.6\,ms & --- & --- & --- & --- & \textbf{15 strict $\Gr(3,30)$ ($\Delta=-2$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
-Table~\ref{tab:stacking} and Fig.~\ref{fig:stacking} provide direct empirical evidence of complementary optimization neighborhoods:
-\begin{itemize}
-    \item \textbf{Directly on 16-Seed Official \texttt{VarTODD} C++ Outputs (Protocol~1)}: Without re-running TODD from scratch, stacking our 3D-$O(m)$ + 2D-RM24 engine strictly reduces \textbf{10/14} $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ circuits ($-58$ total $T$-gates beyond 16-seed official \texttt{VarTODD}). Exact 2D weight-23/24 moves fire actively across the 16 parallel search workers directly on official \texttt{VarTODD} local minima: across all 16 workers, our engine executes \textbf{26} strictly improving RM24 moves on Khoruzhii $\mathrm{GF}(2^9)$ (final best $147\to\mathbf{139}$), \textbf{13} on Vandaele $\mathrm{GF}(2^6)$ (final best $87\to\mathbf{79}$), and \textbf{5} on Vandaele $\mathrm{GF}(2^5)$ (final best $67\to\mathbf{51}$).
-    \item \textbf{Combined Aggregate Savings \& Run-to-Run Variance (Protocols~1 \& 2)}: In the archived certified run, taking the row-wise best across Protocols~1 and~2 cuts aggregate Vandaele $\mathrm{GF}(2^4)\text{--}\mathrm{GF}(2^{10})$ $T$-count from $955$ (\texttt{VarTODD} CSV) to $\mathbf{785}$ ($-17.8\%$), reaching $\mathbf{47}$ on $\mathrm{GF}(2^5)$ ($-33.8\%$). Because both protocols use wall-clock-bounded randomized search, we also verified an independent local rerun: Protocol~1 strictly reduced \textbf{12/14} $\mathrm{GF}$ circuits ($-52$ total $T$-gates), and row-wise best Vandaele total was $\mathbf{793}$ ($-17.0\%$ vs.\ CSV)---five of seven Vandaele rows matched identically, with the $+8$ difference isolated to $\mathrm{GF}(2^8)$ ($131\to 133$, Protocol~1) and $\mathrm{GF}(2^{10})$ ($204\to 210$, Protocol~2, where the time-bounded 16-worker TODD starting matrix shifted $218\to 220$ and subsequent post-optimization shifted $-14\to -10$). On 61-qubit \texttt{adder\_8}, Protocol~2 breaks the 16$\times$FS-TODD floor from $122\to 118$, confirming scalability to $n=61$. (In the released repository, we additionally enforce deterministic key tie-breaking in difference-pool sorting and worker-ID tie-breaking in thread reduction, and route fresh reruns to a separate \texttt{runs/} directory so archived verified artifacts remain untouched.)
-\end{itemize}
+\subsection{Incremental Maintenance Ablation and Random Controls}
+\paragraph{Incremental Dynamic Maintenance and Exact-Harvest State-Machine Ablation.}
+To test whether exact global Grassmannian search can replace randomized strict-drop sampling inside the inner loop, we implement an open-addressing incremental difference index (\texttt{src/incr\_grassmannian\_bench.rs}) maintaining live $E_{\ge 2}$ and $E_{\ge 3}$ bucket lists in expected $O(|D|\cdot m)$ time per flip alongside generation-stamped flat query tables (zero \texttt{HashMap} allocations per query). Over 50 sequential 16-point flips on \texttt{giga\_gf29}, incremental updates match full rebuilds bit-for-bit (\textbf{50/50}) on $E_{\ge 2}$, $E_{\ge 3}$, $\Gr(3,n)$, and $\Gr(2,n)$ RM23/24. On single-core micro-benchmarks, updating after a 16-point 4-cube flip takes \textbf{$0.06\text{--}0.25\,\mathrm{ms}$} for $m\le 383$ ($1.30\,\mathrm{ms}$ on 96-qubit \texttt{giga\_gf232}, $m=1{,}177$), bringing combined exact $\Gr(3,n)+\Gr(2,n)\text{-RM24}$ certification down to \textbf{$0.34\text{--}2.25\,\mathrm{ms}$} ($m\le 383$) and \textbf{$44.4\,\mathrm{ms}$} ($n=96, m=1{,}177$)---a \textbf{$3.4\times\text{--}4.8\times$} speedup over same-engine scratch rebuilds and \textbf{$11.6\times\text{--}16.4\times$} over the standalone \texttt{HashMap} certifiers in Table~\ref{tab:grassmannian}.
 
-\subsection{Unstructured Random Cubic Tensors and Nullspace Barrier Diagnosis}
-To rule out overfitting to structured arithmetic circuits, Fig.~\ref{fig:scaling}(a) evaluates 70 random 50\%-dense cubic tensors ($n=6\dots 12$, 10 seeds each). On these dense instances, 5$\times$ multi-start TODD stalls once mean pairwise nullity $\overline{\dim\ker(M_z)}$ plunges $78.7\%\text{--}92.1\%$ to an empirically observed floor of $\approx 2.1$ with zero reducible shifts (Fig.~\ref{fig:scaling}(b); note that this threshold is an empirical observation on dense circuits rather than a universal obstruction, as padding idle qubits increases $n$ while preserving existing reducible shifts). Meanwhile, the optimization gap of Coset-Quotient RM tunneling widens steadily across $n=8\dots 12$, cutting mean $T$-count by $-23.8\%$ at $n=12$ ($55.4 \to 42.2$, $T/n^2: 0.385 \to 0.293$) and driving every seed at $n=10$ to identically $29.00\pm 0.00$.
+Embedding this engine into a closed-loop \emph{Exact-Harvest State Machine} (\texttt{src/relay\_incr.rs}: incremental sync $\to$ exact global $\Gr(3,n)$ and $\Gr(2,n)$ RM23/24 harvest $\to$ certified plateau escape skipping randomized strict draws) maintains throughput competitive with randomized sampling while certifying every local optimum. Across a controlled two-seed ablation on six active arithmetic circuits (\texttt{raw\_vandaele\_gf27..10}, \texttt{up\_wang\_gf210}, \texttt{up\_giga\_gf29}; 12 paired 12-thread $\times$ 30\,s runs), the incremental state machine executes \textbf{3,854--18,660} full Grassmannian certifications per 30\,s run (up to $622/\mathrm{s}$, $64\%\text{--}77\%$ incremental syncs) and achieves a two-seed total mean of \textbf{$950.0$} vs.\ baseline \textbf{$952.0$} (\texttt{salt=0}: $946$ vs.\ $962$, hitting $159\,T$ on \texttt{up\_giga\_gf29} in 30\,s, with a 4+8 hybrid mode at $950$; \texttt{salt=42}: $954$ vs.\ $942$, reflecting run-to-run plateau variance), while 30\,s probes on the three unbroken upstream benchmarks (\texttt{giga\_gf213}, \texttt{giga\_qcla\_mod7}, \texttt{giga\_gf232}) stay at $+0$ despite 274--2,762 exact certifications each.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig3_scaling_and_barrier.pdf}
-\caption{(a) Observed RM optimization gap of Coset-Quotient tunneling over 5$\times$ multi-start TODD on 70 unstructured random 50\%-dense cubic tensors ($n=6\dots 12$, $-23.8\%$ at $n=12$); the dashed green curve plots the global counting necessary condition $\log_2\sum_{j=0}^m\binom{2^n-1}{j}\ge\binom{n}{3}$ to cover all degree-3 Boolean tensors with at most $m$ terms (not a per-instance lower bound). (b) Empirical measurement of the 1D TODD nullspace floor on $\mathrm{GF}(2^4)$ and $\mathrm{GF}(2^5)$: mean pairwise nullity drops to $\approx 2.1$ with $0$ reducible shift directions.}
-\label{fig:scaling}
-\end{figure}
+\paragraph{1D/2-Hop Spectrum and Unstructured Random Cubic Tensor Control.}
+Checking 100\% of all \textbf{362,253} distinct pairwise/single-column shifts across 16 converged circuits (\texttt{src/exhaustive\_1d\_audit.rs}, \texttt{src/twohop\_1d\_search.rs}, $11\,\mathrm{s}$) certifies \textbf{16/16} as exact 1-hop 1D-TODD local minima and \textbf{12/16} as exact 2-hop 1D-TODD local minima (0 drops across 250 checked neutral neighbors each on $\mathrm{GF}(2^{13})\text{--}\mathrm{GF}(2^{16})$; Fig.~\ref{fig:grassmannian}(b)). Finally, to rule out overfitting to structured arithmetic circuits, evaluating 70 unstructured 50\%-dense random cubic tensors ($n=6\dots 12$, 10 seeds each) shows our quotient tunneling cuts mean $T$-count by $-23.8\%$ over $5\times$ multi-start TODD at $n=12$ ($55.4\to 42.2$, driving every $n=10$ seed to $29.00\pm 0.00$).
 
-\subsection{Five-Tier Circuit Synthesis and Verification Protocol}
-Every optimized parity matrix was synthesized into standalone OpenQASM~2.0 Clifford+$T$ circuits using GraySynth~\cite{amy2018controlled}. We also applied exact Edmonds binary-matroid partitioning~\cite{amy2014polynomial} to schedule zero-ancilla parallel $T$-layers on our 7-circuit schoolbook OpenQASM export suite, hitting the exact lower bound $\lceil T/n\rceil$ on all seven instances: $\mathrm{GF}(2^4)$ ($n=12, T=39 \implies \lceil 39/12\rceil = 4$, achieved $4$), $\mathrm{GF}(2^5)$ ($n=15, T=59 \implies 4$, achieved $4$), $\mathrm{GF}(2^6)$ ($n=18, T=77 \implies 5$, achieved $5$), $\mathrm{GF}(2^7)$ ($n=21, T=123 \implies 6$, achieved $6$; synthesized from an earlier $T=123$ schoolbook export prior to the $T=119$ refinement in Table~\ref{tab:stacking}, both having $\lceil T/21\rceil=6$), $\mathrm{GF}(2^8)$ ($n=24, T=167 \implies 7$, achieved $7$), $\mathrm{MatMul}_{2\times 2}$ ($n=12, T=31 \implies 3$, achieved $3$), and $\mathrm{MatMul}_{3\times 3}$ ($n=27, T=99 \implies 4$, achieved $4$). To avoid conflating algebraic proofs with floating-point simulation or random sampling, we categorize our verification strictly across five tiers (Table~\ref{tab:verif}):
+% ====================================================================
+\section{Circuit Verification and M\"obius Completeness}\label{app:verif}
+% ====================================================================
+Every optimized parity matrix across Protocol~A (15 circuits), Protocol~B (14 circuits), and the Frontier SOTA Relay (14 circuits)---43 standalone OpenQASM~2.0 circuits total---was synthesized via GraySynth~\cite{amy2018controlled} with exact diagonal Clifford compensation ($S, S^\dagger, Z, \mathrm{CZ}$). Table~\ref{tab:verif} summarizes our five-tier verification taxonomy (reproducible via \texttt{python verification/verify\_v2\_all.py}).
 
 \begin{table}[t]
 \centering
-\caption{Five-tier verification taxonomy applied to all exported OpenQASM~2.0 circuits (Protocol~1, Protocol~2, and schoolbook suites).}
+\caption{Five-tier verification taxonomy applied to all 43 standalone OpenQASM~2.0 circuits (Protocol~A: 15, Protocol~B: 14, Frontier SOTA Relay: 14; $n=12\text{--}61$).}
 \label{tab:verif}
 \small
 \resizebox{\textwidth}{!}{%
@@ -507,29 +708,20 @@ Every optimized parity matrix was synthesized into standalone OpenQASM~2.0 Cliff
 \toprule
 Verification Method & Formal Nature & Scope \& Observed Outcome \\
 \midrule
-\texttt{FullSignature} ($L, Q, C \bmod 2$) integer check & Exact algebraic verification (mod diag.\ Clifford) & 100\% pass on all parity matrices ($n=11\text{--}61$) \\
+\texttt{FullSignature} ($L, Q, C \bmod 2$) integer check & Exact algebraic verification (mod diag.\ Clifford) & 100\% pass on all 43/43 parity matrices ($n=12\text{--}61$) \\
 Exhaustive wt-$\le 3$ mod-8 phase check & Algebraically complete on final gate lists & 0 mismatches on all $\sum_{r=0}^3\binom{n}{r}$ inputs (up to 37,882 for $n=61$) \\
-IBM Qiskit~2.6.3 full-$2^n$ \texttt{Statevector} & Independent numerical verification & $n\le 21$ (schoolbook) / $n\le 18$ (Prot.~1): $\max|\Delta\psi|\le 8.96\times 10^{-17}$ ($1-\text{fid}\le 6\times 10^{-15}$) \\
-Qiskit~2.6.3 \& PyZX~0.10.9 QASM parsing & Independent syntactic / gate-count audit & Exact qubit \& $T$-count match; zero hidden non-Clifford gates \\
-$10^5\text{--}5\times 10^5$ random basis states & Supplementary regression testing & 0 mismatches across all circuits ($n=12\text{--}61$) \\
+IBM Qiskit~2.6.3 full-$2^n$ \texttt{Statevector} & Independent numerical verification & All 14/14 circuits with $n\le 18$: $\max|\Delta\psi|\le 6.94\times 10^{-17}$ ($1-\text{fid}<10^{-14}$) \\
+Qiskit~2.6.3 \& PyZX~0.10.9 QASM parsing & Independent syntactic / gate-count audit & Exact qubit \& $T$-count match on 43/43; zero hidden non-Clifford gates \\
+$10^5$ random computational basis states & Supplementary regression testing & 0 mismatches across all 43/43 circuits ($n=12\text{--}61$) \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-Crucially, the Tier-2 M\"obius check operates directly on the two \emph{complete synthesized gate lists} (including all diagonal Clifford compensation gates $S, S^\dagger, Z, \mathrm{CZ}$) and yields an executable algebraic proof of exact unitary equivalence within $\{\mathrm{CNOT}, T, S, S^\dagger, Z, \mathrm{CZ}\}$: scanning the gate list tracks the $\F$-linear basis functions induced by $\mathrm{CNOT}$ gates; $T, S, S^\dagger, Z$ add $1, 2, -2, 4 \pmod 8$ times the current linear parity function to the mod-8 phase, while $\mathrm{CZ}$ adds $4$ times the mod-2 product of two linear parity functions (degree $\le 2$), so the total phase $p(x) \in \Z/8\Z$ has algebraic degree $\le 3$: $p(x) = \sum_{|S|\le 3} a_S \prod_{i\in S} x_i \pmod 8$ (with $a_{\{i\}}=a_i\bmod 8$, $a_{\{i,j\}}=2b_{ij}\bmod 8$ fixing $b_{ij}\bmod 4$, and $a_{\{i,j,k\}}=4c_{ijk}\bmod 8$ fixing $c_{ijk}\bmod 2$). By M\"obius inversion over $\Z/8\Z$ (requiring only addition and subtraction),
+The Tier-2 M\"obius check operates directly on the two \emph{complete synthesized gate lists} (including all diagonal Clifford compensation gates $S, S^\dagger, Z, \mathrm{CZ}$) and yields an executable algebraic proof of exact unitary equivalence within $\{\mathrm{CNOT}, T, S, S^\dagger, Z, \mathrm{CZ}\}$: scanning the gate list tracks the $\F$-linear basis functions induced by $\mathrm{CNOT}$ gates; $T, S, S^\dagger, Z$ add $1, 2, -2, 4 \pmod 8$ times the current linear parity function to the mod-8 phase, while $\mathrm{CZ}$ adds $4$ times the mod-2 product of two linear parity functions (degree $\le 2$), so the total phase $p(x) \in \Z/8\Z$ has algebraic degree $\le 3$: $p(x) = \sum_{|S|\le 3} a_S \prod_{i\in S} x_i \pmod 8$ (with $a_{\{i\}}=a_i\bmod 8$, $a_{\{i,j\}}=2b_{ij}\bmod 8$ fixing $b_{ij}\bmod 4$, and $a_{\{i,j,k\}}=4c_{ijk}\bmod 8$ fixing $c_{ijk}\bmod 2$). By M\"obius inversion over $\Z/8\Z$ (requiring only addition and subtraction),
 \begin{equation}\label{eq:mobius}
     a_S = \sum_{R\subseteq S} (-1)^{|S|-|R|}\, p(1_R) \pmod 8 \qquad (|S|\le 3).
 \end{equation}
-Thus verifying that both final circuits implement the identical $\F$-linear $\mathrm{CNOT}$ map (here $I$) and identical phases $p(1_R)-p(0)\pmod 8$ across all $\sum_{r=0}^3\binom{n}{r}$ computational basis states of Hamming weight $\le 3$ (e.g., $37{,}882$ states at $n=61$) proves exact unitary equivalence up to global phase. Both Tier~1 and Tier~2 are complementary: \texttt{FullSignature} checks parity-matrix equivalence modulo diagonal Cliffords, whereas Tier~2 certifies the complete Clifford-compensated gate lists (e.g., an empty circuit and a single $S$ gate share the identical empty \texttt{FullSignature}, yet differ in mod-8 phase $0$ vs.\ $2$ on input $1$). Independently, we observed a practical limitation of automated local ZX simplification: PyZX's local equivalence checker (\texttt{zx\_opt.verify\_equality(zx\_ref)}) returns \texttt{False} on our Qiskit-verified $\mathrm{GF}(2^4)$ circuit ($T=39$, $\max|\Delta\psi|=8.96\times 10^{-17}$), indicating that this automated local rewrite strategy does not certify the global $\RM(n-4,n)$ equivalence (without making an impossibility claim for general ZX-calculus derivations).
-
-\section{Conclusion}
-We unified phase-polynomial $T$-count optimization into an exact Coset-Quotient Reed--Muller hierarchy, reducing 3D global 4-cube and multi-coset projection to expected $O(m+1)$ time and resolving the exact thresholded search complexity of Kasami--Tokura weight-23/24 codewords via an expected-$O(m+1)$ exact dominance reduction for empty-coset RM24 candidates, conditional $k$-XOR lower bounds ruling out expected $O(m^{3-\varepsilon})$ algorithms, Balanced-Split MITM, and online weight-ordered Monien Depth-3 Avoidance-Tree buckets. Controlled policy duels and direct post-optimization of unmodified 16-seed official \texttt{VarTODD} C++ outputs and \texttt{PolyTof} benchmarks confirm substantial, five-tier-verified zero-ancilla reductions across $n=12\text{--}61$ qubits on a single consumer CPU.
-
-\section*{AI Assistance and Accountability Statement}
-This work was conducted as a human-directed, AI-assisted research project. The author initiated and steered the research workflow, curated literature and competing benchmarks, orchestrated multi-round AI-assisted mathematical and code-execution audits, and assumes responsibility for the integrity and release of this report and accompanying artifact. AI systems (large language models and coding assistants) contributed substantially to the algorithmic ideas, mathematical derivations and proof refinements, native Rust and Python implementations, experiment execution, and manuscript preparation. All theoretical claims and exported circuits have been audited against threshold-exhaustive oracles and independent third-party verification tools (IBM Qiskit and Oxford PyZX).
-
-\bibliographystyle{plain}
-\bibliography{references}
+Thus verifying that both final circuits implement the identical $\F$-linear $\mathrm{CNOT}$ map (here $I$) and identical phases $p(1_R)-p(0)\pmod 8$ across all $\sum_{r=0}^3\binom{n}{r}$ computational basis states of Hamming weight $\le 3$ (e.g., $37{,}882$ states at $n=61$) proves exact unitary equivalence up to global phase. Both Tier~1 and Tier~2 are complementary: \texttt{FullSignature} checks parity-matrix equivalence modulo diagonal Cliffords, whereas Tier~2 certifies the complete Clifford-compensated gate lists (e.g., an empty circuit and a single $S$ gate share the identical empty \texttt{FullSignature}, yet differ in mod-8 phase $0$ vs.\ $2$ on input $1$). Independently, PyZX's automated local equivalence checker (\texttt{zx\_opt.verify\_equality(zx\_ref)}) returns \texttt{False} on our Qiskit-verified $\mathrm{GF}(2^4)$ circuit ($T=39$, $\max|\Delta\psi|=5.40\times 10^{-17}$), indicating that automated local ZX rewriting does not automatically certify this global $\RM(n-4,n)$ equivalence.
 
 \end{document}

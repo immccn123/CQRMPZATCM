@@ -1,0 +1,184 @@
+{
+  "description": "Exact 2D-RM32 (weight 31/32, Top-7 + 4+4 Balanced-Split + Depth-4 Avoidance Tree) sweep across 16 converged SOTA circuits (12 threads, 45s/circuit)",
+  "total_planes": 264519922,
+  "total_strict_rm32": 0,
+  "total_neutral_jumps": 12666,
+  "records": [
+    {
+      "name": "giga_gf210_khor",
+      "n": 30,
+      "t_count": 155,
+      "planes": 21101901,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 0
+    },
+    {
+      "name": "giga_gf216",
+      "n": 48,
+      "t_count": 383,
+      "planes": 1550699,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 1980
+    },
+    {
+      "name": "giga_gf215",
+      "n": 45,
+      "t_count": 361,
+      "planes": 1630544,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 675
+    },
+    {
+      "name": "giga_gf214",
+      "n": 42,
+      "t_count": 319,
+      "planes": 2746517,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 2277
+    },
+    {
+      "name": "giga_gf213",
+      "n": 39,
+      "t_count": 293,
+      "planes": 3032552,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 0
+    },
+    {
+      "name": "giga_gf212",
+      "n": 36,
+      "t_count": 243,
+      "planes": 2609569,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 12783
+    },
+    {
+      "name": "giga_gf211",
+      "n": 33,
+      "t_count": 215,
+      "planes": 7427590,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 0
+    },
+    {
+      "name": "giga_gf29",
+      "n": 27,
+      "t_count": 159,
+      "planes": 12023607,
+      "strict_rm32": 0,
+      "neu_rm32": 3559,
+      "top7": 0,
+      "jumps": 3479,
+      "cap": 0
+    },
+    {
+      "name": "giga_gf210",
+      "n": 30,
+      "t_count": 187,
+      "planes": 8817336,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 0
+    },
+    {
+      "name": "wang_gf_2pow10",
+      "n": 30,
+      "t_count": 187,
+      "planes": 1345316,
+      "strict_rm32": 0,
+      "neu_rm32": 7948,
+      "top7": 7575,
+      "jumps": 2814,
+      "cap": 82491
+    },
+    {
+      "name": "wang_qcla_mod_7_b2",
+      "n": 59,
+      "t_count": 100,
+      "planes": 8040339,
+      "strict_rm32": 0,
+      "neu_rm32": 3649,
+      "top7": 3041,
+      "jumps": 2354,
+      "cap": 0
+    },
+    {
+      "name": "wang_hamming_high_b8",
+      "n": 58,
+      "t_count": 95,
+      "planes": 773146,
+      "strict_rm32": 0,
+      "neu_rm32": 21476,
+      "top7": 20932,
+      "jumps": 2287,
+      "cap": 0
+    },
+    {
+      "name": "wang_hamming_med_b2",
+      "n": 59,
+      "t_count": 111,
+      "planes": 492157,
+      "strict_rm32": 0,
+      "neu_rm32": 28145,
+      "top7": 28013,
+      "jumps": 1732,
+      "cap": 106393
+    },
+    {
+      "name": "atq_gf_2pow5",
+      "n": 15,
+      "t_count": 59,
+      "planes": 138915820,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 0
+    },
+    {
+      "name": "atq_gf_2pow7",
+      "n": 21,
+      "t_count": 101,
+      "planes": 45776393,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 0
+    },
+    {
+      "name": "atq_gf_2pow9",
+      "n": 27,
+      "t_count": 161,
+      "planes": 8236436,
+      "strict_rm32": 0,
+      "neu_rm32": 0,
+      "top7": 0,
+      "jumps": 0,
+      "cap": 48609
+    }
+  ]
+}

@@ -7,16 +7,30 @@ on:
 
 jobs:
   rust-exactness:
-    name: Rust Oracles, Regressions & Entrypoint Self-Tests
+    name: Rust Oracles, Regressions & Zero-Warning v2 Builds
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile and run core exactness oracle & regressions
+      - name: Compile and run core RM24 exactness oracle & regressions
         run: |
           mkdir -p build
           rustc -O src/quotient_rm24.rs -o build/quotient_rm24
           ./build/quotient_rm24
-      - name: Compile and run --self-test on all 3 experimental entrypoints
+      - name: Compile v2 engines (-D warnings) and run exact Grassmannian & RM32 oracles
+        run: |
+          rustc -O -D warnings src/relay_u128.rs -o build/relay_u128
+          rustc -O -D warnings src/rm32_explorer.rs -o build/rm32_explorer
+          rustc -O -D warnings src/exact_global_3d.rs -o build/exact_global_3d
+          rustc -O -D warnings src/exact_global_2d_rm24.rs -o build/exact_global_2d_rm24
+          rustc -O -D warnings src/exhaustive_1d_audit.rs -o build/exhaustive_1d_audit
+          rustc -O -D warnings src/twohop_1d_search.rs -o build/twohop_1d_search
+          rustc -O -D warnings src/incr_grassmannian_bench.rs -o build/incr_grassmannian_bench
+          rustc -O -D warnings src/relay_incr.rs -o build/relay_incr
+          ./build/rm32_explorer --self-test
+          ./build/exact_global_3d
+          ./build/exact_global_2d_rm24
+          ./build/relay_incr --self-test
+      - name: Compile and run --self-test on all 3 v1 experimental entrypoints
         run: |
           rustc -O src/operator_duel.rs -o build/operator_duel
           ./build/operator_duel --self-test
@@ -26,7 +40,7 @@ jobs:
           ./build/stack_sota --self-test
 
   python-verification:
-    name: T-Depth Audit & 5-Tier Qiskit/PyZX/Möbius Verification
+    name: 5-Tier Qiskit/PyZX/Möbius Verification & Edmonds Matroid T-Depth
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,13 +49,15 @@ jobs:
           python-version: "3.11"
       - name: Install verification dependencies
         run: pip install -r requirements.txt
-      - name: Run T-depth lower-bound audit
+      - name: Run 5-tier verification on all 43 v2 circuits (Protocol A, Protocol B, 14 SOTA Relay)
+        run: python verification/verify_v2_all.py
+      - name: Run Edmonds matroid-partition T-depth audit on all 14 frontier records
+        run: python verification/analyze_tdepth_matroid.py
+      - name: Run v1 T-depth audit on schoolbook exports
         run: python verification/audit_tdepth.py
-      - name: Run 5-tier verification on archived VarTODD stacked circuits
-        run: python verification/verify_official_vartodd_stacked.py
 
   lean4-proofs:
-    name: Lean 4.36.0 Formal Proofs (24 Theorems, Zero Mathlib)
+    name: Lean 4.36.0 Formal Proofs (40 Theorems, Zero Mathlib)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

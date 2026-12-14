@@ -1,0 +1,173 @@
+{
+  "protocol": "Protocol B (direct single-seed stacking on official 16-seed VarTODD outputs, 12 threads x 60s patience, single run)",
+  "records": [
+    {
+      "name": "pb_vandaele_gf24",
+      "group": "vandaele",
+      "n": 12,
+      "vartodd_16seed_t": 41,
+      "protocol_b_t": 39,
+      "delta_vs_vartodd": -2,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Vandaele_wo_ancilla/gf2^4_410.npy",
+      "vartodd_start_file": "data/vartodd_official_out/vandaele_gf24_vartodd_T41.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_vandaele_gf24_T39.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_vandaele_gf24_T39.qasm"
+    },
+    {
+      "name": "pb_vandaele_gf25",
+      "group": "vandaele",
+      "n": 15,
+      "vartodd_16seed_t": 67,
+      "protocol_b_t": 47,
+      "delta_vs_vartodd": -20,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Vandaele_wo_ancilla/gf2^5_520.npy",
+      "vartodd_start_file": "data/vartodd_official_out/vandaele_gf25_vartodd_T67.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_vandaele_gf25_T47.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_vandaele_gf25_T47.qasm"
+    },
+    {
+      "name": "pb_vandaele_gf26",
+      "group": "vandaele",
+      "n": 18,
+      "vartodd_16seed_t": 87,
+      "protocol_b_t": 79,
+      "delta_vs_vartodd": -8,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Vandaele_wo_ancilla/gf2^6_610.npy",
+      "vartodd_start_file": "data/vartodd_official_out/vandaele_gf26_vartodd_T87.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_vandaele_gf26_T79.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_vandaele_gf26_T79.qasm"
+    },
+    {
+      "name": "pb_vandaele_gf27",
+      "group": "vandaele",
+      "n": 21,
+      "vartodd_16seed_t": 115,
+      "protocol_b_t": 109,
+      "delta_vs_vartodd": -6,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Vandaele_wo_ancilla/gf2^7_710.npy",
+      "vartodd_start_file": "data/vartodd_official_out/vandaele_gf27_vartodd_T115.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_vandaele_gf27_T109.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_vandaele_gf27_T109.qasm"
+    },
+    {
+      "name": "pb_vandaele_gf28",
+      "group": "vandaele",
+      "n": 24,
+      "vartodd_16seed_t": 135,
+      "protocol_b_t": 129,
+      "delta_vs_vartodd": -6,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Vandaele_wo_ancilla/gf2^8_84320.npy",
+      "vartodd_start_file": "data/vartodd_official_out/vandaele_gf28_vartodd_T135.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_vandaele_gf28_T129.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_vandaele_gf28_T129.qasm"
+    },
+    {
+      "name": "pb_vandaele_gf29",
+      "group": "vandaele",
+      "n": 27,
+      "vartodd_16seed_t": 219,
+      "protocol_b_t": 217,
+      "delta_vs_vartodd": -2,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Vandaele_wo_ancilla/gf2^9_940.npy",
+      "vartodd_start_file": "data/vartodd_official_out/vandaele_gf29_vartodd_T219.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_vandaele_gf29_T217.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_vandaele_gf29_T217.qasm"
+    },
+    {
+      "name": "pb_vandaele_gf210",
+      "group": "vandaele",
+      "n": 30,
+      "vartodd_16seed_t": 245,
+      "protocol_b_t": 203,
+      "delta_vs_vartodd": -42,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Vandaele_wo_ancilla/gf2^10_1030.npy",
+      "vartodd_start_file": "data/vartodd_official_out/vandaele_gf210_vartodd_T245.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_vandaele_gf210_T203.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_vandaele_gf210_T203.qasm"
+    },
+    {
+      "name": "pb_khoruzhii_gf24",
+      "group": "polytof",
+      "n": 12,
+      "vartodd_16seed_t": 43,
+      "protocol_b_t": 39,
+      "delta_vs_vartodd": -4,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Khoruzhii_best/gf2^4.npy",
+      "vartodd_start_file": "data/vartodd_official_out/khoruzhii_gf24_vartodd_T43.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_khoruzhii_gf24_T39.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_khoruzhii_gf24_T39.qasm"
+    },
+    {
+      "name": "pb_khoruzhii_gf25",
+      "group": "polytof",
+      "n": 15,
+      "vartodd_16seed_t": 61,
+      "protocol_b_t": 61,
+      "delta_vs_vartodd": 0,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Khoruzhii_best/gf2^5.npy",
+      "vartodd_start_file": "data/vartodd_official_out/khoruzhii_gf25_vartodd_T61.txt",
+      "parity_file": "data/protocol_b_vartodd/khoruzhii_gf25_vartodd_T61.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_khoruzhii_gf25_T61.qasm"
+    },
+    {
+      "name": "pb_khoruzhii_gf26",
+      "group": "polytof",
+      "n": 18,
+      "vartodd_16seed_t": 79,
+      "protocol_b_t": 77,
+      "delta_vs_vartodd": -2,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Khoruzhii_best/gf2^6.npy",
+      "vartodd_start_file": "data/vartodd_official_out/khoruzhii_gf26_vartodd_T79.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_khoruzhii_gf26_T77.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_khoruzhii_gf26_T77.qasm"
+    },
+    {
+      "name": "pb_khoruzhii_gf27",
+      "group": "polytof",
+      "n": 21,
+      "vartodd_16seed_t": 105,
+      "protocol_b_t": 101,
+      "delta_vs_vartodd": -4,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Khoruzhii_best/gf2^7.npy",
+      "vartodd_start_file": "data/vartodd_official_out/khoruzhii_gf27_vartodd_T105.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_khoruzhii_gf27_T101.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_khoruzhii_gf27_T101.qasm"
+    },
+    {
+      "name": "pb_khoruzhii_gf28",
+      "group": "polytof",
+      "n": 24,
+      "vartodd_16seed_t": 125,
+      "protocol_b_t": 123,
+      "delta_vs_vartodd": -2,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Khoruzhii_best/gf2^8.npy",
+      "vartodd_start_file": "data/vartodd_official_out/khoruzhii_gf28_vartodd_T125.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_khoruzhii_gf28_T123.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_khoruzhii_gf28_T123.qasm"
+    },
+    {
+      "name": "pb_khoruzhii_gf29",
+      "group": "polytof",
+      "n": 27,
+      "vartodd_16seed_t": 147,
+      "protocol_b_t": 139,
+      "delta_vs_vartodd": -8,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Khoruzhii_best/gf2^9.npy",
+      "vartodd_start_file": "data/vartodd_official_out/khoruzhii_gf29_vartodd_T147.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_khoruzhii_gf29_T139.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_khoruzhii_gf29_T139.qasm"
+    },
+    {
+      "name": "pb_khoruzhii_gf210",
+      "group": "polytof",
+      "n": 30,
+      "vartodd_16seed_t": 167,
+      "protocol_b_t": 159,
+      "delta_vs_vartodd": -8,
+      "ref_npy": "data/benchmarks_init_npy/gf_mult_Khoruzhii_best/gf2^10.npy",
+      "vartodd_start_file": "data/vartodd_official_out/khoruzhii_gf210_vartodd_T167.txt",
+      "parity_file": "data/protocol_b_vartodd/pb_khoruzhii_gf210_T159.txt",
+      "qasm_file": "circuits/protocol_b_vartodd_qasm/pb_khoruzhii_gf210_T159.qasm"
+    }
+  ]
+}
