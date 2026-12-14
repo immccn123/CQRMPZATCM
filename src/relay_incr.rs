@@ -2626,10 +2626,8 @@ fn run_self_test() {
     assert_eq!(nc.len(), 10);
     assert_eq!(compute_full_signature(n, &nc), orig_sig);
     println!("  [PASS] u128 high-bit (n=100, bits 70..76) m=22 double-negative -> delta=-12, FullSig EXACT!");
-    // 2. Benchmark & verify incremental-echelon chi nullspace on 96-qubit giga_gf232 (m=1177)!
-    if let Some((gn, gcols)) = load_parity_file("../overnight/seeds/gigaevo/giga_gf232_T1177.txt")
-        .or_else(|| load_parity_file("data/sota_relay_14/optimized/giga_gf216_T383.txt"))
-    {
+    // 2. Benchmark & verify incremental-echelon chi nullspace on 48-qubit giga_gf216 (m=383)
+    if let Some((gn, gcols)) = load_parity_file("data/sota_relay_14/optimized/giga_gf216_T383.txt") {
         let t0 = Instant::now();
         let gsig = compute_full_signature(gn, &gcols);
         let sig_ms = t0.elapsed().as_secs_f64() * 1000.0;

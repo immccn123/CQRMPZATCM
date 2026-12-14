@@ -1072,13 +1072,12 @@ fn main() {
     println!("{}", "-".repeat(106));
 
     let benches = [
-        ("v2 giga_gf29",      "data/sota_relay_14/optimized/giga_gf29_T159.txt"),
-        ("v2 giga_gf212",     "data/sota_relay_14/optimized/giga_gf212_T241.txt"),
-        ("UP giga_gf213",     "../overnight/seeds/gigaevo/giga_gf213_T293.txt"),
-        ("v2 giga_gf214",     "data/sota_relay_14/optimized/giga_gf214_T315.txt"),
-        ("v2 giga_gf216",     "data/sota_relay_14/optimized/giga_gf216_T383.txt"),
-        ("UP giga_qcla_mod7", "../overnight/seeds/gigaevo/giga_qcla_mod_7_T153.txt"),
-        ("UP giga_gf232",     "../overnight/seeds/gigaevo/giga_gf232_T1177.txt"),
+        ("giga_gf29",         "data/sota_relay_14/optimized/giga_gf29_T159.txt"),
+        ("giga_gf212",        "data/sota_relay_14/optimized/giga_gf212_T241.txt"),
+        ("giga_gf214",        "data/sota_relay_14/optimized/giga_gf214_T315.txt"),
+        ("giga_gf216",        "data/sota_relay_14/optimized/giga_gf216_T383.txt"),
+        ("wang_ham15_h8",     "data/sota_relay_14/optimized/wang_hamming_15_high_block8_T95.txt"),
+        ("wang_qcla_mod7_b2", "data/sota_relay_14/optimized/wang_qcla_mod_7_block2_T100.txt"),
     ];
 
     for &(label, path) in &benches {
